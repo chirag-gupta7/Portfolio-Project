@@ -1,0 +1,34 @@
+﻿# Private candidate source data (not required to run the portfolio)
+/full-profile.json
+/internships.json
+/projects.json
+/certificate_master_export.json
+/certificate_master_export*.csv
+/docs/private/
+/archive/
+
+# Original/personal photo collections; keep only the optimized public headshot
+/assets/images/ME/
+/assets/images/Personal/
+/assets/images/personal/
+/assets/images/hero/*
+!/assets/images/hero/chirag-headshot.webp
+
+# Private certificate scans; public issuer verification links are used instead
+/assets/certs/*.pdf
+
+# Local credentials and development artifacts
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.local
+*.log
+*.tmp
+*.bak
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db
+/assets/images/documents/
