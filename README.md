@@ -10,6 +10,14 @@ python -m http.server 8000
 
 Open `http://localhost:8000`.
 
+## Resume links
+
+Every resume button uses one randomly selected resume per browsing session (`chirag resume new.pdf` or `chirag resume new 2.pdf`). Both resume buttons on the page always point to the same choice.
+
+## Screenshots
+
+Polished captures and a LinkedIn-ready collage are in `screenshots/`.
+
 ## Deploy
 
 Deploy the repository root as a static site with Vercel, GitHub Pages, or another static host. `index.html` is the entry point.

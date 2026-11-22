@@ -248,7 +248,7 @@ footer a{color:var(--dim);border-bottom:1px solid var(--border);padding:4px 0}fo
 <a class="l" href="#exp">exp</a>
 <a class="l" href="#certs">proof</a>
 <a class="hire" href="#contact">hire me →</a>
-<a class="resume-nav" href="assets/Chirag-Resume.pdf" target="_blank" rel="noopener">⬇ resume</a>
+<a class="resume-nav" href="assets/Chirag-Resume.pdf" data-resume target="_blank" rel="noopener">⬇ resume</a>
 </nav>
 
 <header class="hero wrap" id="top">
@@ -269,7 +269,7 @@ footer a{color:var(--dim);border-bottom:1px solid var(--border);padding:4px 0}fo
 </ul>
 <div class="cta">
 <a class="btn p" href="#work">see my work ↓</a>
-<a class="btn g" href="assets/Chirag-Resume.pdf" target="_blank" rel="noopener">resume.pdf ↗</a>
+<a class="btn g" href="assets/Chirag-Resume.pdf" data-resume target="_blank" rel="noopener">resume.pdf ↗</a>
 </div>
 <div class="socials">
 <a href="https://github.com/chirag-gupta7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.35.77 1.05.77 2.12v3.14c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>chirag-gupta7</a>
@@ -376,6 +376,13 @@ footer a{color:var(--dim);border-bottom:1px solid var(--border);padding:4px 0}fo
 </section>
 
 <script>
+/* one randomly chosen resume per browsing session, shared by every resume button */
+(function(){
+const files=[encodeURI('chirag resume new.pdf'),encodeURI('chirag resume new 2.pdf')];
+let chosen;try{chosen=sessionStorage.getItem('resumeChoice')}catch(e){}
+if(!files.includes(chosen)){chosen=files[Math.floor(Math.random()*files.length)];try{sessionStorage.setItem('resumeChoice',chosen)}catch(e){}}
+document.querySelectorAll('[data-resume]').forEach(a=>{a.href=chosen});
+})();
 /* ============ DATA — distilled from full-profile.json, internships.json, projects.json ============ */
 const WHY_HIRE=[
 "Shipped production DB schema migrations + 4–5s → 1s query optimization at Axlerator",
