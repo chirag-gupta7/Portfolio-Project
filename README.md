@@ -14,6 +14,10 @@ Open `http://localhost:8000`.
 
 Every resume button uses one randomly selected resume per browsing session (`chirag resume new.pdf` or `chirag resume new 2.pdf`). Both resume buttons on the page always point to the same choice.
 
+## Video demos
+
+Project cards link to related videos from [Chirag_IDK on YouTube](https://www.youtube.com/channel/UCqtvPQoHw2BAwggqHbW097Q).
+
 ## Screenshots
 
 Polished captures and a LinkedIn-ready collage are in `screenshots/`.
