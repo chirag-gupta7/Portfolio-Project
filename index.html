@@ -200,12 +200,6 @@ h1 .neon{color:var(--neon);text-shadow:0 0 28px rgba(200,255,46,.35)}
 .proof-list div{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--dim);border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
 .proof-list div:hover{border-color:rgba(200,255,46,.4);transform:translateY(-2px)}
 .proof-list i{font-style:normal;font-family:var(--mono);color:var(--neon);font-weight:700;flex-shrink:0}
-.oss-count{font:12px var(--mono);color:var(--cyan);margin-top:18px}
-.oss-grid .oss-card{display:block;color:var(--dim);text-decoration:none;min-width:0}
-.oss-grid .oss-card b{display:block;color:var(--fg);font-size:14px;margin-bottom:6px}
-.oss-grid .oss-card small{display:block;font:11px var(--mono);color:var(--neon);margin-bottom:7px}
-.oss-grid .oss-card span{font-size:13px}
-.shot-placeholder{display:grid;place-items:center;height:100%;min-height:180px;background:radial-gradient(circle at 30% 35%,rgba(124,58,237,.36),transparent 48%),radial-gradient(circle at 75% 65%,rgba(34,211,238,.2),transparent 45%),#101727;color:var(--neon);font:700 15px var(--mono);letter-spacing:.08em}
 @media(max-width:720px){.proof-list{grid-template-columns:1fr}}
 /* stack flow — evidence hover */
 .stack-flow{display:flex;flex-wrap:wrap;gap:8px}
@@ -252,7 +246,6 @@ footer a{color:var(--dim);border-bottom:1px solid var(--border);padding:4px 0}fo
 <a class="l" href="#work">work</a>
 <a class="l" href="#about">about</a>
 <a class="l" href="#exp">exp</a>
-<a class="l" href="#oss">open source</a>
 <a class="l" href="#certs">proof</a>
 <a class="hire" href="#contact">hire me →</a>
 <a class="resume-nav" href="assets/Chirag-Resume.pdf" data-resume target="_blank" rel="noopener">⬇ resume</a>
@@ -269,7 +262,7 @@ footer a{color:var(--dim);border-bottom:1px solid var(--border);padding:4px 0}fo
 </div>
 <div class="hero-details">
 <ul class="quick">
-<li><b>→ Now:</b> Bachelor in Computer Science, Class of 2027 · CGPA 9.13/10 (candidate-reported)</li>
+<li><b>→ Now:</b> Bachelor in Computer Science, Class of 2027 (CGPA 9.13/10)</li>
 <li><b>→ Stack:</b> Python, Node.js, Go, PostgreSQL, Docker</li>
 <li><b>→ Proof:</b> Meta Back-End + Google Cybersecurity &amp; Cloud Security certified</li>
 <li><b>→ Win:</b> Cut a 4–5s production query down to ~1s at Axlerator</li>
@@ -292,7 +285,7 @@ footer a{color:var(--dim);border-bottom:1px solid var(--border);padding:4px 0}fo
 <a href="assets/certs/AWS-Academy-badge.png" target="_blank" rel="noopener noreferrer">AWS Cloud Foundations</a>
 </div>
 <div class="stats">
-<div><b id="internshipMetric" data-count="5" data-decimals="0">0</b><span>internship relationships</span></div>
+<div><b data-count="5" data-decimals="0">0</b><span>internship stints</span></div>
 <div><b id="certMetric" data-count="77" data-decimals="0">0</b><span>verified credentials</span></div>
 <div><b data-count="9.13" data-decimals="2">0</b><span>cgpa / 10</span></div>
 </div>
@@ -314,7 +307,7 @@ footer a{color:var(--dim);border-bottom:1px solid var(--border);padding:4px 0}fo
 <section class="wrap" id="work">
 <div class="eyebrow">01 — work</div>
 <h2 class="sec">SHIPPED, NOT<br>TUTORIALS.</h2>
-<p class="lead">Project summaries are drawn from my project records. Click a card for its stack, highlights and source links.</p>
+<p class="lead">Every number below is measured from the repo. Click any card for the full breakdown — architecture, metrics, and proof.</p>
 <div class="chips" id="chips" role="group" aria-label="Filter projects">
 <button class="chip active" data-f="all">ALL · 12+</button>
 <button class="chip" data-f="live">LIVE</button>
@@ -331,7 +324,7 @@ footer a{color:var(--dim);border-bottom:1px solid var(--border);padding:4px 0}fo
 <h2 class="sec">A HUMAN,<br>NOT A RESUME.</h2>
 <p class="lead">CS undergrad who likes backends, databases, and breaking bots. Off keyboard: gym, cricket, terrible puns.</p>
 <div class="bento">
-<article class="card s2 rv"><div class="pad"><h3>Currently</h3><p class="what">Bachelor in CS @ Vivekananda Global University, Jaipur — graduating Jun 2027. Candidate-reported CGPA <b style="color:var(--neon)">9.13/10</b> (official transcript pending) · available for full-time roles from <b style="color:var(--neon)">Jan 2027</b>.</p></div></article>
+<article class="card s2 rv"><div class="pad"><h3>Currently</h3><p class="what">Bachelor in CS @ Vivekananda Global University, Jaipur — graduating Jun 2027. Sem 1–4 CGPA <b style="color:var(--neon)">9.13/10</b> · available for full-time roles from <b style="color:var(--neon)">Jan 2027</b>.</p></div></article>
 <article class="card s2 rv"><div class="pad"><h3>What I do best</h3><p class="what">APIs, Postgres tuning, auth (JWT/OAuth2), automation, Docker deploys. Security-first by habit — AES-CBC, HMAC, PoW solvers.</p></div></article>
 <article class="card s2 rv"><div class="pad"><h3>Open to</h3><p class="what">Backend / SDE internships (full-time from Jan 2027), freelance API builds, remote collabs — any timezone.</p></div></article>
 </div>
@@ -342,21 +335,13 @@ footer a{color:var(--dim);border-bottom:1px solid var(--border);padding:4px 0}fo
 <section class="wrap" id="exp">
 <div class="eyebrow">03 — experience</div>
 <h2 class="sec">WHERE I'VE<br>WORKED.</h2>
-<p class="lead">Backend, data, security automation, trading tools and full-stack product work. Internship dates and project claims are presented as recorded in my candidate history.</p>
+<p class="lead">Five internship stints across backend, data, security automation and trading tooling. Short version: I make things faster and automate boring work.</p>
 <div class="tl" id="timeline"></div>
-<p class="mini-note">Elvara Group was a short assignment, not an internship.</p>
-</section>
-
-<section class="wrap" id="oss">
-<div class="eyebrow">04 — open source</div>
-<h2 class="sec">UPSTREAM<br>CONTRIBUTIONS.</h2>
-<p class="lead">Merged pull requests across Python, Go, Kotlin, TypeScript and product documentation. Each card links to its upstream PR.</p>
-<div class="oss-count" id="ossCount"></div>
-<div class="proof-list oss-grid" id="ossList"></div>
+<p class="mini-note">* also: an n8n AI-deal-engine build for Elvara Group (Sep 2026) — 11-node LLM workflow shipped in one afternoon.</p>
 </section>
 
 <section class="wrap" id="certs">
-<div class="eyebrow">05 — proof</div>
+<div class="eyebrow">04 — proof</div>
 <h2 class="sec">CERTIFIED<br>PARANOID.</h2>
 <div class="proof-intro"><p class="lead">Projects show what I build. These credentials document the deliberate backend path behind them: programming, data, APIs, systems, cloud, and security.</p><span class="proof-kicker">77 verified · coursera + credly + linkedin</span></div>
 <div class="featured-grid rv" id="featuredCredentials" aria-live="polite"></div>
@@ -391,7 +376,6 @@ footer a{color:var(--dim);border-bottom:1px solid var(--border);padding:4px 0}fo
 <footer><span>© 2026 Chirag Gupta — vanilla HTML/CSS/JS, one file.</span><span>Jaipur, India · UTC+5:30</span><a href="#top">↑ back to top</a></footer>
 </section>
 
-<script src="site-content.js"></script>
 <script>
 /* one randomly chosen resume per browsing session, shared by every resume button */
 (function(){
@@ -400,20 +384,99 @@ let chosen;try{chosen=sessionStorage.getItem('resumeChoice')}catch(e){}
 if(!files.includes(chosen)){chosen=files[Math.floor(Math.random()*files.length)];try{sessionStorage.setItem('resumeChoice',chosen)}catch(e){}}
 document.querySelectorAll('[data-resume]').forEach(a=>{a.href=chosen});
 })();
-/* Curated public-safe summary generated from the four candidate JSON files. */
-const PORTFOLIO=window.PORTFOLIO_DATA;
-const WHY_HIRE=PORTFOLIO.whyHire;
-const PROJECTS=PORTFOLIO.projects;
-const TIMELINE=PORTFOLIO.experience;
-const SKILLS=PORTFOLIO.skills.map(s=>[s]);
-const SKILL_EV={};
-const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=value=>/^(https?:\/\/|assets\/|\/)/i.test(value||'')&&!String(value).startsWith('//')?esc(value):'#';
-document.getElementById('internshipMetric').dataset.count=PORTFOLIO.profile.internshipCount;
-document.getElementById('certMetric').dataset.count=77;
-document.querySelector('.stats div:first-child span').textContent='internship relationships';
-document.querySelector('#work .chips .chip[data-f="all"]').textContent=`ALL · ${PORTFOLIO.profile.projectCount} PROJECTS`;
-document.getElementById('ossCount').textContent=`${PORTFOLIO.openSource.length} merged upstream PRs · ${PORTFOLIO.profile.resumeEligiblePrCount} selected for resume use`;
+/* ============ DATA — distilled from full-profile.json, internships.json, projects.json ============ */
+const WHY_HIRE=[
+"Shipped production DB schema migrations + 4–5s → 1s query optimization at Axlerator",
+"Security automation: reverse-engineered obfuscated JS, AES-CBC, proof-of-work (Grozoom)",
+"Data engineering: scrapers, pandas pipelines, interactive visualization tool (Cognifyz)",
+"Built 3 complete backend projects: APIs, OAuth2/JWT auth, caching, CI/CD, Docker",
+"12 headline certifications across backend dev, security, cloud, and project management",
+"Hackathon team leader (placement-level result); ML research (0.9458 AUC)"
+];
+const PROJECTS=[
+{id:"type-master",name:"Type-Master",cls:"s4",cat:["live","backend"],hot:"LIVE",tags:["Next.js · Postgres"],img:"assets/images/projects/typemaster/cover-art.svg",alt:"Original illustration of a neon keyboard representing Type-Master",
+what:"Production typing trainer with live WPM and accuracy feedback, an interactive keyboard and 3D hand model, skill-tree lessons, AI coaching and mini-games.",
+points:["326 lessons across 13 sections, with achievements and competitive games","Real-time WPM and accuracy feedback plus an interactive keyboard and hand model","JWT auth, PostgreSQL-backed progress and production deployment"],
+metrics:[["326","lessons"],["40","API endpoints"],["626","commits"],["20","achievements"]],stack:["Next.js 14","React 18","TypeScript","Express 4","Prisma 6","PostgreSQL","Redis","GitHub Actions"],
+links:[["try it live ↗","https://typemaster-chirag.vercel.app"],["demo ↗","https://youtu.be/0yYwrZP71-0"],["code ↗","https://github.com/chirag-gupta7/Type-Master"]]},
+{id:"smartmeet-ai",name:"SmartMeet-AI",cls:"s2",cat:["ai"],tags:["Python · AI voice"],img:"assets/images/projects/smartmeet-ai/cover-art.svg",alt:"Original illustration of a voice assistant connected to a calendar",
+what:"Voice-powered scheduler: plain-English speech → Llama-3 intent → real Google Calendar events.",
+points:["Voice-to-calendar flow with spoken confirmation","16 intent handlers, validated inputs and JWT-secured Flask endpoints","Natural-language datetime parser handles weekday expressions, cross-midnight ranges and timezone context"],
+metrics:[["16","voice intents"],["121+36","tests"],["16","endpoints"],["4","DB models"]],stack:["Flask 3","React 18","Llama-3-8B","HuggingFace","ElevenLabs TTS","Google Calendar API","OAuth2","JWT"],
+links:[["project video ↗","https://youtu.be/u2P-D7uIcIE"],["code ↗","https://github.com/chirag-gupta7/SmartMeet-AI"]]},
+{id:"webhook-relay",name:"Webhook Delivery Relay",cls:"s4",cat:["security","backend"],hot:"CENTERPIECE",tags:["Flask · Postgres"],img:"assets/images/projects/webhook-relay/cover-art.svg",alt:"Original illustration of signed webhook events passing through a verification gateway",
+what:"Reliable webhook ingestion — signed, deduped, persisted, retried.",
+points:["HMAC-SHA256 signature verification on every inbound event","Duplicate detection before anything reaches the queue","Retry attempts modeled with status + next-retry indexing"],
+metrics:[["3","models"],["3","migrations"],["HMAC","SHA-256"],["1","receiver route"]],stack:["Flask","SQLAlchemy","PostgreSQL","Alembic","Docker Compose"],
+links:[["demo ↗","https://youtu.be/abuBNPWylng"],["code ↗","https://github.com/chirag-gupta7/Webhook-Relay"]]},
+{id:"taskflow-api",name:"TaskFlow-API",cls:"s2",cat:["backend"],tags:["FastAPI · Docker"],img:"assets/images/projects/taskflow-api/cover-art.svg",alt:"Original illustration of a layered task API and database",
+what:"Layered FastAPI task API: dependency-injected RBAC (owner-or-admin) + sliding-window rate limiting.",
+points:["Routers → services → repositories over Pydantic v2 + Alembic","Docker Compose with healthcheck-gated Postgres startup","React board with optimistic updates"],
+metrics:[["RBAC","owner-or-admin"],["JWT","auth"],["Docker","Compose"],["OpenAPI","Swagger"]],stack:["FastAPI","PostgreSQL","Docker","React","JWT/RBAC"],
+links:[["code ↗","https://github.com/chirag-gupta7/TaskFlow-API"]]},
+{id:"heart-disease-detection",name:"Heart-disease predictor",cls:"s2",cat:["ai"],hot:"90% RECALL",tags:["ML"],img:"assets/images/projects/heart-disease/cover-art.svg",alt:"Original scientific illustration of a heart-shaped signal and model output",
+what:"Hybrid DNN-XGBoost classifier from 400K CDC records — with a published research paper.",
+points:["0.9458 AUC held-out — +243bps over XGBoost alone, +365bps over the DNN","Grew training data 57% with ~80K mined pseudo-labels at <3% noise","Recall 90.1% at a tuned 0.3425 threshold — catches 9/10 at-risk cases"],
+metrics:[["0.946","AUC"],["90.1%","recall"],["80K","pseudo-labels"],["paper","published"]],stack:["XGBoost","TensorFlow/Keras","scikit-learn","Optuna","pandas"],
+links:[["code ↗","https://github.com/chirag-gupta7/Heart-disease-detection"],["paper ↗","assets/hybrid_ml_heart_disease_paper.pdf"]]},
+{id:"trading-bot",name:"Trading bot suite",cls:"s2",cat:["security","backend"],tags:["Python · crypto"],img:"assets/images/projects/trading-bot/cover-art.svg",alt:"Original illustration of a validated trading chart and safety shield",
+what:"Binance Futures CLI bots — six order/strategy types, safe simulation by default.",
+points:["8-command CLI: market, limit, stop-limit + advanced strategies","TOCTOU-safe audit logs, env-based secrets, NaN guards on order params","Binance Testnet client with 5-file separation and server-time sync"],
+metrics:[["6","order strategies"],["8","CLI commands"],["Testnet","safe demo"],["NaN","guards"]],stack:["Python","Binance API","hashlib","logs","env secrets"],
+links:[["code ↗","https://github.com/chirag-gupta7/Binance-trading-bot"]]},
+{id:"whiteboard-app",name:"Whiteboard app",cls:"s2",cat:[],tags:["React · Canvas"],img:"assets/images/projects/whiteboard/cover-art.svg",alt:"Original illustration of a colorful multi-tool whiteboard canvas",
+what:"Canvas drawing app with touch and mouse input, shape and text tools, layers, real erasing and history.",
+points:["Freehand, shapes, text, color picker and adjustable brush size","Undo/redo history, layer support and PNG export","Grid toggle and image backgrounds for a flexible drawing canvas"],
+metrics:[["6","tools"],["20","history steps"],["PNG","export"],["touch","input"]],stack:["React 18","HTML5 Canvas","hooks"],
+links:[["code ↗","https://github.com/chirag-gupta7/Whiteboard-APP"],["video ↗","https://youtu.be/WQke6wRepOE"]]},
+{id:"photo-recognizer",name:"Photo recognizer",cls:"s3",cat:["ai"],tags:["Flask · Vision AI"],img:"assets/images/projects/photo-recognizer/cover-art.svg",alt:"Original illustration of a vision model scanning a photo",
+what:"ViT photo analyzer with a forensics engine and plain-English insights.",
+points:["1,000+ classes with timed requests and per-status recovery","Fingerprints every upload: EXIF, dual hashes, display thumbnails","Confidence tiers + brightness analysis in plain English"],
+metrics:[["1,000+","ViT classes"],["709","backend LoC"],["EXIF","forensics"],["16MB","max upload"]],stack:["Flask","HuggingFace ViT","Pillow","NumPy"],
+links:[["code ↗","https://github.com/chirag-gupta7/PHOTO-RECOGNIZER"],["video ↗","https://youtu.be/iQtsDFo8u_E"]]},
+{id:"qr-generator",name:"QR generator",cls:"s3",cat:[],tags:["React · TS"],img:"assets/images/projects/qr-generator/cover-art.svg",alt:"Original abstract QR matrix illustration with a customizable center mark",
+what:"Typed QR studio with logo embedding and CSV batch mode.",
+points:["Instant rendering as you type — 3 sizes, 4 EC levels","Logo in the center on a contrast plate that still scans","CSV batch mode + SVG/PNG export"],
+metrics:[["4","EC levels"],["3","output sizes"],["CSV","batch mode"],["SVG/PNG","export"]],stack:["React 18","TypeScript","qrcode","PapaParse"],
+links:[["code ↗","https://github.com/chirag-gupta7/QR-Code-Generator"],["video ↗","https://youtu.be/LHTU52xF-zc"]]},
+{id:"mcp-research",name:"MCP research + site",cls:"s2",cat:["backend"],tags:["Research · Interactive"],img:"assets/images/projects/mcp-research/cover-art.svg",alt:"Original illustration of two agents exchanging tools through an MCP bridge",
+what:"Interactive MCP Protocol Lab: simulate protocol calls, inspect architecture, explore security scenarios and benchmarks.",
+points:["Browser-based playground and MCP Inspector session simulator","Interactive security lab for prompt injection and poisoned-tool scenarios","Static research lab and a directly viewable project paper"],
+metrics:[["9","interactive sections"],["1","protocol simulator"],["offline","static site"],["2026","spec snapshot"]],stack:["MCP","JSON-RPC 2.0","Streamable HTTP","Security"],
+links:[["open research lab ↗","https://mcpresearchpaper.vercel.app"],["research paper ↗","assets/MCP research paper.pdf"]]},
+{id:"ai-data-analyst",name:"AI Data Analyst Dashboard",cls:"s3",cat:["ai"],tags:["AI · Data analytics"],img:"assets/images/projects/ai-data-analyst/cover.jpg",alt:"Video thumbnail for the AI Data Analyst Dashboard demo",
+what:"Interactive AI-powered analytics dashboard featured on the project demo channel.",
+points:["Ask questions about a dataset","Explore interactive data insights"],metrics:[],stack:["AI","Data analytics","Dashboard"],
+links:[["demo ↗","https://youtu.be/tVnx4wFrenc"]]},
+{id:"ecg-recon",name:"ECG-Recon research prototype",cls:"s3",cat:["ai"],tags:["AI · Research"],img:"assets/images/projects/ecg-recon/cover.jpg",alt:"Video thumbnail for the ECG-Recon research demo",
+what:"Research prototype exploring AI-assisted ECG signal reconstruction and visualization. Educational use only; not a medical device or diagnostic tool.",
+points:["Signal reconstruction and visualization concept","No diagnostic or clinical decision claims"],metrics:[],stack:["AI research","ECG signals"],
+links:[["research demo ↗","https://youtu.be/rs4HIS2SwLo"]]},
+{id:"more",name:"More experiments ↗",cls:"s3",cat:[],tags:["GitHub"],img:null,alt:"GitHub repositories",
+what:"Whiteboard apps, hot-dog classifiers, Go programs, Labmentix builds — 40+ repos and counting.",
+points:[],metrics:[],stack:[],
+links:[["browse all repos ↗","https://github.com/chirag-gupta7?tab=repositories"]]}
+];
+const TIMELINE=[
+{when:"JAN 2026 — JUN 2026 · AXLERATOR",role:"Backend Engineer Intern",org:"@ Axlerator",bullets:[
+"<b>5× faster app</b> — 4–5s queries on the highest-traffic tables now run in ~1s (targeted indexes + normalization).",
+"Migrated the legacy truck dataset in 1–2 days with zero data loss.",
+"OTP-gated inquiries: hashed codes, rate limiting, security headers."]},
+{when:"NOV 2025 — DEC 2025 · COGNIFYZ",role:"Python Development Intern",org:"@ Cognifyz Technologies",bullets:[
+"<b>~40% less prep time</b> — pandas pipeline cleaned a 9,551-row dataset automatically.",
+"Configurable web scraper: URL + CSS-selector inputs, polite delays, order-preserving dedupe.",
+"One-click data-visualization tool with 6 chart types."]},
+{when:"2025 · GROZOOM VENTURES",role:"Backend Intern — security automation",org:"@ Grozoom",bullets:[
+"Automated a 6-stage registration pipeline on a hardened test portal, end to end.",
+"Reverse-engineered obfuscated JS to recover an AES key/IV pair → re-implemented CryptoJS-compatible AES-CBC (PKCS7).",
+"Built arithmetic, sequence and SHA-256 hash-chain proof-of-work solvers."]},
+{when:"TWO ~3-MONTH BLOCKS · PRIMETRADE",role:"Python Developer Intern",org:"@ PrimeTrade (rehired for block 2)",bullets:[
+"8-command CLI trading bot across six futures order/strategy types with centralized validation.",
+"TOCTOU-safe audit logs, env-based secrets, NaN guards on malformed order params.",
+"Binance Futures Testnet client: market, limit and stop-limit orders with rotating logs."]}
+];
+const SKILLS=[["Python"],["Go"],["TypeScript"],["JavaScript"],["SQL"],["FastAPI"],["Flask"],["Django"],["Node.js"],["Express"],["REST APIs"],["JWT / OAuth2"],["PostgreSQL"],["MySQL"],["Redis"],["Prisma"],["SQLAlchemy"],["Docker"],["GitHub Actions"],["Linux"],["Bash"],["Git"],["React"],["Next.js"],["Tailwind CSS"],["HTML/CSS"],["pandas"],["NumPy"],["matplotlib"],["Plotly"],["Web scraping"],["ETL"],["Llama-3"],["OpenAI GPT-4"],["Gemini"],["Prompt engineering"],["SIEM"],["Threat Hunting"],["AES-CBC"],["SHA-256"],["Proof-of-work"],["Reverse engineering"],["Cloud security"],["Agile / Scrum"],["Postman"]];
+const SKILL_EV={"Python":["Axlerator","Cognifyz","SmartMeet-AI"],"Go":["Go curriculum (UC Irvine cert)"],"TypeScript":["Type-Master"],"SQL":["Axlerator","Type-Master","TaskFlow-API"],"PostgreSQL":["Axlerator","Type-Master","Webhook-Relay"],"FastAPI":["TaskFlow-API"],"Flask":["SmartMeet-AI","Webhook-Relay"],"Redis":["Type-Master"],"Docker":["Type-Master","TaskFlow-API"],"GitHub Actions":["Type-Master CI"],"JWT / OAuth2":["Type-Master","SmartMeet-AI","TaskFlow-API"],"Prisma":["Type-Master"],"React":["Type-Master","Whiteboard","QR studio"],"AES-CBC":["Grozoom automation"],"Proof-of-work":["Grozoom automation"],"Llama-3":["SmartMeet-AI"],"pandas":["Cognifyz pipeline"]};
 /* ============ boot ============ */
 let p=0;const bf=document.getElementById('barfill');
 const bi=setInterval(()=>{p=Math.min(100,p+Math.random()*40);bf.style.width=p+'%';if(p>=100){clearInterval(bi);setTimeout(()=>document.getElementById('boot').classList.add('done'),200)}},120);
@@ -458,10 +521,10 @@ requestAnimationFrame(draw)})();
 const tb=document.getElementById('termbody');
 function tLine(html,cls){const d=document.createElement('div');d.className='ln'+(cls?' '+cls:'');d.innerHTML=html;tb.appendChild(d);tb.scrollTop=tb.scrollHeight;return d}
 const CMDS={
-help:()=>[['commands:','ok'],['  whoami     — who is this guy','dimt'],['  stats      — key numbers','dimt'],['  projects   — list shipped projects','dimt'],['  live       — current live project','dimt'],['  certs      — credentials overview','dimt'],['  stack      — top of the stack','dimt'],['  contact    — reach me','dimt'],['  hire       — start the pipeline','dimt'],['  clear      — wipe terminal','dimt']],
-whoami:()=>[[`${PORTFOLIO.profile.name} — backend developer, ${PORTFOLIO.profile.location}`,'ok'],[`CS @ VGU (${PORTFOLIO.profile.graduation.slice(-4)}) · ${PORTFOLIO.profile.internshipCount} internship relationships`,''],['Meta Back-End + Google Cybersecurity/Cloud certified','']],
-stats:()=>[[`${PORTFOLIO.profile.internshipCount} internships · ${PORTFOLIO.profile.projectCount} projects · ${PORTFOLIO.openSource.length} merged upstream PRs`,'ok'],['0.9458 AUC hybrid ML model (paper published)',''],['1 production typing platform with 326 lessons',''],['4-5s → 1s: my favorite kind of diff','ok']],
-projects:()=>PROJECTS.map(p=>['  '+p.name.padEnd(24,' ')+' '+(p.what||'').slice(0,42),'']),
+help:()=>[['commands:','ok'],['  whoami     — who is this guy','dimt'],['  stats      — nobrainer numbers','dimt'],['  projects   — list shipped projects','dimt'],['  live       — the one running in production','dimt'],['  certs      — credentials overview','dimt'],['  stack      — top of the stack','dimt'],['  contact    — reach me','dimt'],['  hire       — start the pipeline','dimt'],['  clear      — wipe terminal','dimt']],
+whoami:()=>[['Chirag Gupta — backend developer, Jaipur IN','ok'],['CS @ VGU (2027) · CGPA 9.13 · 5 internship stints',''],['Meta Back-End + Google Cybersecurity/Cloud certified','']],
+stats:()=>[['9.13/10 CGPA · 5 internships · 77 credentials','ok'],['0.9458 AUC hybrid ML model (paper published)',''],['1 production typing platform with 326 lessons',''],['4-5s → 1s: my favorite kind of diff','ok']],
+projects:()=>[...[["Type-Master","326 lessons, live"],["SmartMeet-AI","16 voice intents"],["Webhook-Relay","HMAC + dedupe"],["TaskFlow-API","RBAC + rate limit"],["Heart-disease","0.9458 AUC + paper"],["Trading bots","6 order types"],["Whiteboard","6 tools"],["Photo-recognizer","ViT forensics"],["QR studio","logo + batch"],["MCP research","paper + simulators"]].map(([n,d])=>['  '+n.padEnd(17,' ')+' '+(d||''),''])],
 live:()=>[['type-master → ','union'],['https://typemaster-chirag.vercel.app','tlink'],['(Next.js + Postgres, 326 lessons, real users)','dimt']],
 certs:()=>[['77 verified credentials (12 headline)','ok'],['Meta Back-End · Google Cybersecurity · Google Cloud Cybersecurity',''],['Google PM · Go (UC Irvine) · NYU Cyber · AWS Cloud Foundations',''],['scroll to "CERTIFIED PARANOID" for the full explorer ↓','dimt']],
 stack:()=>[['backend:  python · flask · fastapi · django · node · go',''],['data:     postgres · mysql · redis · prisma · sqlalchemy',''],['devops:   docker · github actions · linux · bash',''],['security: aes-cbc · sha-256 · hmac · siem · threat hunting','']],
@@ -501,20 +564,20 @@ tTypeOut([
 /* focus terminal input on click */
 tb.addEventListener('click',()=>{if(input)input.querySelector('input').focus()});
 /* ============ projects: render cards, filters, modal, spotlight ============ */
-document.getElementById('bento').innerHTML=PROJECTS.map(p=>{const imgHTML=p.img?`<div class="shot"><img src="${safeUrl(p.img)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><span class="open-hint">CLICK → FULL BREAKDOWN</span></div>`:`<div class="shot"><div class="shot-placeholder" aria-hidden="true">${esc(p.name)}</div><span class="open-hint">CLICK → FULL BREAKDOWN</span></div>`;
-const tags=(p.hot?`<span class="tag hot">${esc(p.hot)}</span>`:'')+(p.tags?.length?p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join(''):'');
-const ul=p.points?.length?`<ul>${p.points.slice(0,p.points.length>3||p.cls==='s4'?3:2).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-const links=p.links?.length?`<div class="meta">${p.links.map(([t,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`:'<div class="meta"><span class="na">details on request</span></div>';
-return `<article class="card ${esc(p.cls)} rv" data-cat="${p.cat.map(esc).join(' ')}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Open details for ${esc(p.name)}">${imgHTML}<div class="pad">${tags}<h3>${esc(p.name)}</h3><p class="what">${esc(p.what)}</p>${ul}${links}</div></article>`}).join('');
+document.getElementById('bento').innerHTML=PROJECTS.map(p=>{const imgHTML=p.id==='more'?`<div class="shot more-shot"><b>40+</b><small>repos & experiments</small></div>`:`<div class="shot"><img src="${p.img}" alt="${p.alt}" loading="lazy" decoding="async"><span class="open-hint">CLICK → FULL BREAKDOWN</span></div>`;
+const tags=(p.hot?`<span class="tag hot">${p.hot}</span>`:'')+(p.tags?.length?p.tags.map(t=>`<span class="tag">${t}</span>`).join(''):'');
+const ul=p.points?.length?`<ul>${p.points.slice(0,p.points.length>3||p.cls==='s4'?3:2).map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+const links=p.links?.length?`<div class="meta">${p.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`:'<div class="meta"><span class="na">code on request</span></div>';
+return `<article class="card ${p.cls} rv" data-cat="${p.cat.join(' ')}" data-id="${p.id}" tabindex="0" role="button" aria-label="Open details for ${p.name}">${imgHTML}<div class="pad">${tags}<h3>${p.name}</h3><p class="what">${p.what}</p>${ul}${links}</div></article>`}).join('');
 const $=id=>document.getElementById(id);
 let lastProjTrigger=null;
 function openProject(id,trigger){const p=PROJECTS.find(x=>x.id===id);if(!p)return;lastProjTrigger=trigger;
-const m=p.metrics?.length?`<div class="m-metrics">${p.metrics.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`:'';
-const ul=p.points?.length?`<ul style="margin:10px 0 0 18px;color:var(--dim);font-size:14px;display:grid;gap:5px">${p.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-const st=p.stack?.length?`<span class="credential-tags">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</span>`:'';
-const act=p.links?.length?`<div class="modal-actions">${p.links.map(([t,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`).join('')}</div>`:'';
-const image=p.img?`<img class="project-modal-image" src="${safeUrl(p.img)}" alt="" aria-hidden="true">`:`<div class="project-modal-more">${esc(p.name)}</div>`;
-$('projContent').innerHTML=`<button class="modal-close" type="button" aria-label="Close project details">×</button>${image}${p.hot?`<span class="tag hot">${esc(p.hot)}</span>`:''}<h3 id="projTitle">${esc(p.name)}</h3><p style="color:var(--dim)">${esc(p.what)}</p>${m}${ul}<div style="margin-top:14px"><b style="font:11px var(--mono);letter-spacing:.12em;color:var(--neon)">STACK //</b>${st}</div>${act}`;
+const m=p.metrics?.length?`<div class="m-metrics">${p.metrics.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`:'';
+const ul=p.points?.length?`<ul style="margin:10px 0 0 18px;color:var(--dim);font-size:14px;display:grid;gap:5px">${p.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+const st=p.stack?.length?`<span class="credential-tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</span>`:'';
+const act=p.links?.length?`<div class="modal-actions">${p.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`).join('')}</div>`:'';
+const image=p.id==='more'?'<div class="project-modal-more">40+<small>REPOS &amp; EXPERIMENTS</small></div>':`<img class="project-modal-image" src="${p.img}" alt="" aria-hidden="true">`;
+$('projContent').innerHTML=`<button class="modal-close" type="button" aria-label="Close project details">×</button>${image}${p.hot?`<span class="tag hot">${p.hot}</span>`:''}<h3 id="projTitle">${p.name}</h3><p style="color:var(--dim)">${p.what}</p>${m}${ul}<div style="margin-top:14px"><b style="font:11px var(--mono);letter-spacing:.12em;color:var(--neon)">STACK //</b>${st}</div>${act}`;
 const d=$('projDialog');d.showModal();d.querySelector('.modal-close').focus();d.querySelector('.modal-close').addEventListener('click',()=>d.close())}
 $('projDialog').addEventListener('click',e=>{if(e.target===$('projDialog'))$('projDialog').close()});
 $('projDialog').addEventListener('close',()=>lastProjTrigger?.focus());
@@ -529,17 +592,15 @@ const f=b.dataset.f;document.querySelectorAll('.card[data-cat]').forEach(c=>{
 const m=f==='all'||c.dataset.cat.split(/\s+/).includes(f);c.classList.toggle('hidden',!m)});});
 observeRv();
 /* ============ why hire me ============ */
-$('whyHire').innerHTML=WHY_HIRE.map((w,i)=>`<div><i>${String(i+1).padStart(2,'0')} →</i>${esc(w)}</div>`).join('');
+$('whyHire').innerHTML=WHY_HIRE.map((w,i)=>`<div><i>${String(i+1).padStart(2,'0')} →</i>${w}</div>`).join('');
 /* ============ timeline ============ */
-$('timeline').innerHTML=TIMELINE.map(t=>`<div class="tl-item rv"><div class="when">${esc(t.when)}</div><h4>${esc(t.role)} <span>${esc(t.org)}</span></h4><ul>${t.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`).join('');
+$('timeline').innerHTML=TIMELINE.map(t=>`<div class="tl-item rv"><div class="when">${t.when}</div><h4>${t.role} <span>${t.org}</span></h4><ul>${t.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>`).join('');
 observeRv();
-/* ============ upstream open-source contributions ============ */
-$('ossList').innerHTML=PORTFOLIO.openSource.map(pr=>`<a class="oss-card" href="${safeUrl(pr.url)}" target="_blank" rel="noopener noreferrer"><small>${esc(pr.repo)} · MERGED ${esc(pr.date)}</small><b>${esc(pr.title)}</b><span>${esc(pr.summary)}</span></a>`).join('');
 /* ============ stack flow with evidence hover ============ */
-$('stackflow').innerHTML=SKILLS.map(([s])=>`<span tabindex="0" data-s="${esc(s)}">${esc(s)}</span>`).join('');
+$('stackflow').innerHTML=SKILLS.map(([s])=>`<span tabindex="0" data-s="${s}">${s}</span>`).join('');
 $('stackev').innerHTML='hover a skill to see where it\'s proven →';
 const evON=e=>{const s=e.target.closest('[data-s]');if(!s)return;const ev=SKILL_EV[s.dataset.s];
-$('stackev').innerHTML=ev?`<b>${esc(s.dataset.s)}</b> → proven at ${ev.map(esc).join(' · ')}`:`<b>${esc(s.dataset.s)}</b> → part of the toolkit`};
+$('stackev').innerHTML=ev?`<b>${s.dataset.s}</b> → proven at ${ev.join(' · ')}`:`<b>${s.dataset.s}</b> → part of the toolkit`};
 $('stackflow').addEventListener('mouseover',evON);
 $('stackflow').addEventListener('focusin',evON);
 $('stackflow').addEventListener('click',evON);

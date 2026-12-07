@@ -1,6 +1,6 @@
 # Chirag Gupta — Backend Software Engineer
 
-Static, single-page portfolio for projects, experience, open-source contributions, credentials, and contact links. Built with HTML, CSS, and JavaScript; no package install or build step is required.
+Static, single-page portfolio for project work, experience, credentials, and contact links. Built with HTML, CSS, and JavaScript; no build step or runtime data fetch is required.
 
 ## Run locally
 
@@ -9,8 +9,6 @@ python -m http.server 8000
 ```
 
 Open `http://localhost:8000`.
-
-The page loads `site-content.js`, a public-safe summary bundle generated from the local candidate JSON files. When those private files are available in the workspace, refresh the bundle with `python build_site_content.py`. The source JSON files remain gitignored and are never fetched by the browser.
 
 ## Resume links
 
