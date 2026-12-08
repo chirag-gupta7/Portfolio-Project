@@ -1,0 +1,102 @@
+{
+  "internshipRelationships": 5,
+  "internships": [
+    {
+      "id": "labmentix",
+      "organization": "Labmentix",
+      "role": "Python Development Intern",
+      "dates": "Jul 15 – Dec 2, 2026",
+      "status": "Completed",
+      "arrangement": "Remote",
+      "summary": "Backend and full-stack product work across mentoring, analytics, storage, media, security, social and document workflows.",
+      "achievements": [
+        "Implemented feature work across seven full-stack product areas spanning mentoring, analytics, storage, media, security, social and document workflows.",
+        "Connected mentor-session REST workflows with WebSocket channels for chat, collaborative editing, WebRTC signaling and presence.",
+        "Built a natural-language analytics path using an allowlisted operation registry instead of executing model-generated code; added dataset versioning and dashboard/chart exports.",
+        "Moved long-running analytics exports to Celery workers and added downloadable PDF, Excel and CSV reports.",
+        "Added document-sharing and signing workflows with permission checks and tokenized public links."
+      ],
+      "technologies": ["Python", "FastAPI", "WebSockets", "Celery", "Pandas", "PostgreSQL", "Next.js"]
+    },
+    {
+      "id": "axlerator",
+      "organization": "Axlerator",
+      "role": "Backend Engineer Intern",
+      "dates": "Jan – Jun 2026",
+      "status": "Completed",
+      "arrangement": "Remote",
+      "summary": "Worked on a Prisma/PostgreSQL truck-marketplace backend and buyer–seller inquiry workflows.",
+      "achievements": [
+        "Candidate-reported high-traffic PostgreSQL queries improved from 4–5 seconds to about 1 second after targeted indexing and schema normalization; this was query-specific, not an app-wide benchmark.",
+        "Migrated legacy marketplace records and evolved a seven-model Prisma schema with API validation.",
+        "Implemented OTP-protected inquiries with hashed codes, rate limiting and security headers."
+      ],
+      "technologies": ["TypeScript", "Node.js", "Prisma", "PostgreSQL", "Zod"]
+    },
+    {
+      "id": "cognifyz",
+      "organization": "Cognifyz Technologies",
+      "role": "Python Development Intern",
+      "dates": "Nov – Dec 2025",
+      "status": "Completed",
+      "arrangement": "Remote",
+      "summary": "Built Python tooling for configurable web extraction, data cleaning and visualization.",
+      "achievements": [
+        "Built a configurable scraper accepting URLs and CSS selectors, with request delays and order-preserving deduplication.",
+        "Created Pandas cleaning and ETL workflows for missing-value handling and data preprocessing.",
+        "Built an object-oriented visualization tool with six chart types, including static and interactive output."
+      ],
+      "technologies": ["Python", "Beautiful Soup", "Pandas", "Matplotlib", "Plotly"]
+    },
+    {
+      "id": "grozoom",
+      "organization": "Grozoom Ventures",
+      "role": "Python / Backend Intern",
+      "dates": "2025",
+      "status": "Completed",
+      "arrangement": "Not specified",
+      "summary": "Worked on authorized security automation and cryptographic interoperability for a test environment.",
+      "achievements": [
+        "Automated a multi-stage test-portal workflow with structured logging and proof-of-work handling.",
+        "Implemented Python AES-CBC/PKCS7 interoperability with CryptoJS for an authorized test flow."
+      ],
+      "technologies": ["Python", "Cryptography", "Automation"]
+    },
+    {
+      "id": "primetrade",
+      "organization": "PrimeTrade",
+      "role": "Python Developer Intern",
+      "dates": "Two engagement blocks; exact dates not available",
+      "status": "Completed",
+      "arrangement": "Not specified",
+      "summary": "Built and hardened a command-line client for Binance Futures Testnet workflows.",
+      "achievements": [
+        "Structured an eight-command CLI around six order/strategy types with centralized parameter validation and simulation mode.",
+        "Added environment-based secret configuration, structured audit logging and guards for invalid numeric inputs.",
+        "Implemented Testnet market, limit and stop-limit order handling with server-time synchronization."
+      ],
+      "technologies": ["Python", "Binance Futures Testnet", "argparse", "python-dotenv"]
+    }
+  ],
+  "additionalEngagements": [
+    {
+      "organization": "Elvara Group",
+      "role": "AI & Automation Engineering — project assignment",
+      "dates": "Sep 2026",
+      "summary": "Built an n8n workflow that used LLM-assisted analysis to triage real-estate deal information.",
+      "achievements": [
+        "Connected data intake, LLM analysis and structured deal-review steps in an n8n workflow."
+      ],
+      "technologies": ["n8n", "LLM integration", "Workflow automation"],
+      "url": "https://github.com/chirag-gupta7"
+    }
+  ],
+  "notes": {
+    "labmentixIntegration": "Candidate-confirmed dates; local implementations inspected. Shared-branch merge and deployment evidence unavailable.",
+    "axleratorMetric": "Candidate-reported; no independent public repository or measurement method available.",
+    "cognifyzMetrics": "Row-count and percentage-improvement claims excluded because underlying measurement evidence is not available.",
+    "grozoomDates": "Only the year is supported; exact start/end dates are not recorded in available candidate evidence.",
+    "primetradeDates": "The record confirms one relationship with two blocks but does not give their exact dates; repository documentation dates are not employment dates.",
+    "elvaraClassification": "Assignment, not an employment relationship."
+  }
+}

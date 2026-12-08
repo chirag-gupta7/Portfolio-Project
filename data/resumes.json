@@ -1,0 +1,56 @@
+[
+  {
+    "id": "backend",
+    "title": "Backend Engineer",
+    "path": "assets/resumes/Chirag_Gupta_Backend_Engineer_Resume.pdf",
+    "sourceFilename": "Chirag_Gupta_Backend_Engineer_Resume.pdf",
+    "versionDate": "2026-12-08",
+    "linkCount": 20,
+    "isDefault": true
+  },
+  {
+    "id": "python-automation",
+    "title": "Python & Automation Engineer",
+    "path": "assets/resumes/Chirag_Gupta_Python_Automation_Engineer_Resume.pdf",
+    "sourceFilename": "Chirag_Gupta_Python_Automation_Engineer_Resume.pdf",
+    "versionDate": "2026-12-08",
+    "linkCount": 18,
+    "isDefault": false
+  },
+  {
+    "id": "nodejs-fullstack",
+    "title": "Node.js & Full-Stack Engineer",
+    "path": "assets/resumes/Chirag_Gupta_NodeJS_FullStack_Engineer_Resume.pdf",
+    "sourceFilename": "Chirag_Gupta_NodeJS_FullStack_Engineer_Resume.pdf",
+    "versionDate": "2026-12-08",
+    "linkCount": 16,
+    "isDefault": false
+  },
+  {
+    "id": "platform-cloud-go",
+    "title": "Platform, Cloud & Go Engineer",
+    "path": "assets/resumes/Chirag_Gupta_Platform_Cloud_Go_Engineer_Resume.pdf",
+    "sourceFilename": "Chirag_Gupta_Platform_Cloud_Go_Engineer_Resume.pdf",
+    "versionDate": "2026-12-08",
+    "linkCount": 20,
+    "isDefault": false
+  },
+  {
+    "id": "ai-data",
+    "title": "AI & Data Integration Engineer",
+    "path": "assets/resumes/Chirag_Gupta_AI_Data_Integration_Engineer_Resume.pdf",
+    "sourceFilename": "Chirag_Gupta_AI_Data_Integration_Engineer_Resume.pdf",
+    "versionDate": "2026-12-08",
+    "linkCount": 19,
+    "isDefault": false
+  },
+  {
+    "id": "software-security",
+    "title": "Software & Security Engineer",
+    "path": "assets/resumes/Chirag_Gupta_Software_Security_Engineer_Resume.pdf",
+    "sourceFilename": "Chirag_Gupta_Software_Security_Engineer_Resume.pdf",
+    "versionDate": "2026-12-08",
+    "linkCount": 20,
+    "isDefault": false
+  }
+]
