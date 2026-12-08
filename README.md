@@ -1,6 +1,6 @@
 # Chirag Gupta — Backend Software Engineer
 
-Static portfolio for projects, experience, upstream contributions, research, education, and contact links. The core content is HTML; enhancements are plain CSS and JavaScript. There is no runtime data fetch.
+Static portfolio for projects, experience, upstream contributions, research, education, and contact links. Generated HTML holds the career, research and contribution content; vanilla JavaScript renders the interactive project and credential explorers. There is no runtime data fetch.
 
 ## Run locally
 
@@ -52,7 +52,7 @@ node scripts/import-resumes.py --verify-public
 
 The importer requires Python and PyMuPDF (`python -m pip install PyMuPDF`). It writes only sanitized copies under `assets/resumes/`; the input archive stays unchanged. It irreversibly removes phone text while retaining selectable text and non-phone links. For an additional role, update the inventory and its six-role validation/tests together before importing the matching complete ZIP.
 
-Current viewer captures: `reports/screenshots/resume-viewer-desktop.png` and `reports/screenshots/resume-viewer-mobile.png`.
+Current desktop/mobile captures: `reports/screenshots/portfolio-desktop.png`, `reports/screenshots/portfolio-mobile.png`, `reports/screenshots/resume-viewer-desktop.png`, and `reports/screenshots/resume-viewer-mobile.png`.
 
 ## Privacy
 

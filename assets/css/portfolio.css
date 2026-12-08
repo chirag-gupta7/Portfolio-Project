@@ -1,7 +1,7 @@
 :root{
 color-scheme:dark;
 --bg:#07070B;--card:#0D0F1A;--border:rgba(255,255,255,.09);
---fg:#F4F6FF;--dim:#A6B0C5;--faint:#6B7490;
+--fg:#F4F6FF;--dim:#A6B0C5;--faint:#78839B;
 --neon:#C8FF2E;--violet:#7C3AED;--cyan:#22D3EE;
 --mono:'JetBrains Mono',monospace;--sans:'Space Grotesk',system-ui,sans-serif;--disp:'Archivo','Space Grotesk',sans-serif;
 --r:16px;
@@ -62,7 +62,7 @@ p.lead{color:var(--dim);margin-bottom:24px;max-width:62ch;font-size:15.5px}
 .status{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;max-width:100%;font-family:var(--mono);font-size:12px;border:1px solid var(--border);border-radius:100px;padding:7px 13px;color:var(--dim);background:rgba(255,255,255,.03)}
 .dot{width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 10px #22C55E;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.4}}
-h1{font-family:var(--disp);font-weight:900;font-size:clamp(44px,7.4vw,84px);line-height:.95;letter-spacing:-.04em;margin:18px 0 6px;text-transform:uppercase}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(30px,7.4vw,84px);line-height:.95;letter-spacing:-.04em;margin:18px 0 6px;text-transform:uppercase}
 h1 .stroke{color:transparent;-webkit-text-stroke:1.6px rgba(244,246,255,.85)}
 h1 .neon{color:var(--neon);text-shadow:0 0 28px rgba(200,255,46,.35)}
 .type{font-family:var(--mono);font-size:15px;color:var(--cyan);min-height:26px}

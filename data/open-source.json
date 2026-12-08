@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "refreshedAt": "2026-12-08",
-  "source": "GitHub pull-request search for author:chirag-gupta7; external repositories only; merged state checked via PR API.",
+  "source": "GitHub PR search for is:pr author:chirag-gupta7; personal repositories excluded; each external PR state checked through the PR API.",
   "mergedUpstream": [
     {
       "repository": "open-telemetry/opentelemetry-kotlin",
@@ -9,70 +9,14 @@
       "title": "refactor(exporters-otlp): make OTLP response classification Ktor-free",
       "type": "refactoring",
       "summary": "Separated OTLP/HTTP response classification from Ktor transport details and added focused processor tests; no public API or retry behavior change.",
-      "technology": ["Kotlin", "Ktor", "JUnit"],
+      "technology": [
+        "Kotlin",
+        "Ktor",
+        "JUnit"
+      ],
       "mergedAt": "2026-11-20",
       "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1634",
       "repositoryUrl": "https://github.com/open-telemetry/opentelemetry-kotlin",
-      "featured": true
-    },
-    {
-      "repository": "scalacenter/scalafix",
-      "number": 2560,
-      "title": "Fix lint.ignore diagnostic suppression",
-      "type": "bug-fix",
-      "summary": "Applied the existing lint.ignore matcher at the diagnostic pipeline's shared choke point and added regression tests for matching, precedence and non-matching diagnostics.",
-      "technology": ["Scala", "Scalafix"],
-      "mergedAt": "2026-11-24",
-      "url": "https://github.com/scalacenter/scalafix/pull/2560",
-      "repositoryUrl": "https://github.com/scalacenter/scalafix",
-      "featured": true
-    },
-    {
-      "repository": "wheelgap/wheelgap",
-      "number": 276,
-      "title": "fix(scan): include bundled versions and Pyodide release",
-      "type": "feature",
-      "summary": "Reported bundled Pyodide package versions and inferred the Pyodide release from lock URLs or filenames when metadata is absent; added regression tests and documentation.",
-      "technology": ["Python", "Pyodide", "pytest"],
-      "mergedAt": "2026-11-13",
-      "url": "https://github.com/wheelgap/wheelgap/pull/276",
-      "repositoryUrl": "https://github.com/wheelgap/wheelgap",
-      "featured": true
-    },
-    {
-      "repository": "LibreSign/libresign",
-      "number": 9483,
-      "title": "feat(account): display existing email and phone details",
-      "type": "feature",
-      "summary": "Updated the Vue account page to show existing Nextcloud contact data with loading, missing-value and safe error states, plus component tests; no new endpoint or duplicate identity store.",
-      "technology": ["Vue", "TypeScript", "Jest"],
-      "mergedAt": "2026-11-15",
-      "url": "https://github.com/LibreSign/libresign/pull/9483",
-      "repositoryUrl": "https://github.com/LibreSign/libresign",
-      "featured": true
-    },
-    {
-      "repository": "prakhar1605/Opencollab-mcp",
-      "number": 289,
-      "title": "feat(repo-health): expose per-factor score breakdown",
-      "type": "feature",
-      "summary": "Added a seven-factor repository-health score breakdown and an explicit capped flag while preserving existing score semantics.",
-      "technology": ["Python", "MCP"],
-      "mergedAt": "2026-11-21",
-      "url": "https://github.com/prakhar1605/Opencollab-mcp/pull/289",
-      "repositoryUrl": "https://github.com/prakhar1605/Opencollab-mcp",
-      "featured": true
-    },
-    {
-      "repository": "Revolutionary-Games/Thrive",
-      "number": 7493,
-      "title": "Fix credits intro visibility in tall aspect ratios",
-      "type": "bug-fix",
-      "summary": "Based intro visibility on the clipped credits area's actual height instead of a fixed 720p offset, preventing premature hiding in tall windows.",
-      "technology": ["C#", "Godot"],
-      "mergedAt": "2026-11-12",
-      "url": "https://github.com/Revolutionary-Games/Thrive/pull/7493",
-      "repositoryUrl": "https://github.com/Revolutionary-Games/Thrive",
       "featured": true
     },
     {
@@ -81,7 +25,11 @@
       "title": "test(flows): add unit test for useTopologyPanels",
       "type": "testing",
       "summary": "Added focused Vue/Vitest coverage for topology panel path handling, create/edit flows, missing paths, panel reuse and click-state cleanup.",
-      "technology": ["Vue", "TypeScript", "Vitest"],
+      "technology": [
+        "Vue",
+        "TypeScript",
+        "Vitest"
+      ],
       "mergedAt": "2026-11-17",
       "url": "https://github.com/kestra-io/kestra/pull/22794",
       "repositoryUrl": "https://github.com/kestra-io/kestra",
@@ -89,27 +37,49 @@
     },
     {
       "repository": "OpenTodoApp/OpenTodo",
+      "number": 1442,
+      "title": "docs(sync): clarify device ID requirements",
+      "type": "documentation",
+      "summary": "Clarified per-installation device-ID behavior, limits and reserved values across the sync guide and API docs; no protocol behavior changed.",
+      "technology": [
+        "Markdown",
+        "API documentation"
+      ],
+      "mergedAt": "2026-11-16",
+      "url": "https://github.com/OpenTodoApp/OpenTodo/pull/1442",
+      "repositoryUrl": "https://github.com/OpenTodoApp/OpenTodo",
+      "featured": false
+    },
+    {
+      "repository": "OpenTodoApp/OpenTodo",
       "number": 1434,
       "title": "docs: add build-your-own-client guide",
       "type": "documentation",
       "summary": "Documented practical REST, push-sync and offline-client paths with authentication, retries, rate limits, idempotency and compatibility notes.",
-      "technology": ["Markdown", "REST", "Sync"],
+      "technology": [
+        "Markdown",
+        "REST",
+        "Sync"
+      ],
       "mergedAt": "2026-11-16",
       "url": "https://github.com/OpenTodoApp/OpenTodo/pull/1434",
       "repositoryUrl": "https://github.com/OpenTodoApp/OpenTodo",
       "featured": false
     },
     {
-      "repository": "OpenTodoApp/OpenTodo",
-      "number": 1442,
-      "title": "docs(sync): clarify device ID requirements",
-      "type": "documentation",
-      "summary": "Clarified per-installation device-ID behavior, limits and reserved values across the sync guide and API docs; no protocol behavior changed.",
-      "technology": ["Markdown", "API documentation"],
-      "mergedAt": "2026-11-16",
-      "url": "https://github.com/OpenTodoApp/OpenTodo/pull/1442",
-      "repositoryUrl": "https://github.com/OpenTodoApp/OpenTodo",
-      "featured": false
+      "repository": "prakhar1605/Opencollab-mcp",
+      "number": 289,
+      "title": "feat(repo-health): expose per-factor score breakdown",
+      "type": "feature",
+      "summary": "Added a seven-factor repository-health score breakdown and an explicit capped flag while preserving existing score semantics.",
+      "technology": [
+        "Python",
+        "MCP"
+      ],
+      "mergedAt": "2026-11-21",
+      "url": "https://github.com/prakhar1605/Opencollab-mcp/pull/289",
+      "repositoryUrl": "https://github.com/prakhar1605/Opencollab-mcp",
+      "featured": true
     },
     {
       "repository": "necoz-oss/is-kit",
@@ -117,7 +87,10 @@
       "title": "test(logic): verify guardIn forwarding behavior",
       "type": "testing",
       "summary": "Added regression tests for guardIn input identity, exactly-once invocation, return-value forwarding and unchanged exception propagation; no runtime code changed.",
-      "technology": ["TypeScript", "Jest"],
+      "technology": [
+        "TypeScript",
+        "Jest"
+      ],
       "mergedAt": "2026-11-17",
       "url": "https://github.com/necoz-oss/is-kit/pull/449",
       "repositoryUrl": "https://github.com/necoz-oss/is-kit",
@@ -129,11 +102,61 @@
       "title": "test(equals): cover object reference identity",
       "type": "testing",
       "summary": "Added object and array assertions showing equals uses reference identity rather than structural equality; implementation unchanged.",
-      "technology": ["TypeScript", "Jest"],
+      "technology": [
+        "TypeScript",
+        "Jest"
+      ],
       "mergedAt": "2026-11-15",
       "url": "https://github.com/necoz-oss/is-kit/pull/445",
       "repositoryUrl": "https://github.com/necoz-oss/is-kit",
       "featured": false
+    },
+    {
+      "repository": "LibreSign/libresign",
+      "number": 9483,
+      "title": "feat(account): display existing email and phone details",
+      "type": "feature",
+      "summary": "Updated the Vue account page to show existing Nextcloud contact data with loading, missing-value and safe error states, plus component tests; no new endpoint or duplicate identity store.",
+      "technology": [
+        "Vue",
+        "TypeScript",
+        "Jest"
+      ],
+      "mergedAt": "2026-11-15",
+      "url": "https://github.com/LibreSign/libresign/pull/9483",
+      "repositoryUrl": "https://github.com/LibreSign/libresign",
+      "featured": true
+    },
+    {
+      "repository": "scalacenter/scalafix",
+      "number": 2560,
+      "title": "Fix lint.ignore diagnostic suppression",
+      "type": "bug-fix",
+      "summary": "Applied the existing lint.ignore matcher at the diagnostic pipeline's shared choke point and added regression tests for matching, precedence and non-matching diagnostics.",
+      "technology": [
+        "Scala",
+        "Scalafix"
+      ],
+      "mergedAt": "2026-11-24",
+      "url": "https://github.com/scalacenter/scalafix/pull/2560",
+      "repositoryUrl": "https://github.com/scalacenter/scalafix",
+      "featured": true
+    },
+    {
+      "repository": "wheelgap/wheelgap",
+      "number": 276,
+      "title": "fix(scan): include bundled versions and Pyodide release",
+      "type": "feature",
+      "summary": "Reported bundled Pyodide package versions and inferred the Pyodide release from lock URLs or filenames when metadata is absent; added regression tests and documentation.",
+      "technology": [
+        "Python",
+        "Pyodide",
+        "pytest"
+      ],
+      "mergedAt": "2026-11-13",
+      "url": "https://github.com/wheelgap/wheelgap/pull/276",
+      "repositoryUrl": "https://github.com/wheelgap/wheelgap",
+      "featured": true
     },
     {
       "repository": "pulseaiclub/phi",
@@ -141,10 +164,42 @@
       "title": "test(tui): cover SkillsCommands behavior",
       "type": "testing",
       "summary": "Added Go tests for missing skill roots, picker data, skill attachment and nil Add handling; no production code changed.",
-      "technology": ["Go", "testing"],
+      "technology": [
+        "Go",
+        "testing"
+      ],
       "mergedAt": "2026-11-13",
       "url": "https://github.com/pulseaiclub/phi/pull/515",
       "repositoryUrl": "https://github.com/pulseaiclub/phi",
+      "featured": false
+    },
+    {
+      "repository": "Revolutionary-Games/Thrive",
+      "number": 7493,
+      "title": "Fix credits intro visibility in tall aspect ratios",
+      "type": "bug-fix",
+      "summary": "Based intro visibility on the clipped credits area's actual height instead of a fixed 720p offset, preventing premature hiding in tall windows.",
+      "technology": [
+        "C#",
+        "Godot"
+      ],
+      "mergedAt": "2026-11-12",
+      "url": "https://github.com/Revolutionary-Games/Thrive/pull/7493",
+      "repositoryUrl": "https://github.com/Revolutionary-Games/Thrive",
+      "featured": true
+    },
+    {
+      "repository": "mohanedmoh/treebind",
+      "number": 127,
+      "title": "docs: define storage matrix status values",
+      "type": "documentation",
+      "summary": "Defined storage support matrix status meanings and added version/date/report columns; no conformance results were asserted.",
+      "technology": [
+        "Markdown"
+      ],
+      "mergedAt": "2026-11-15",
+      "url": "https://github.com/mohanedmoh/treebind/pull/127",
+      "repositoryUrl": "https://github.com/mohanedmoh/treebind",
       "featured": false
     },
     {
@@ -153,22 +208,13 @@
       "title": "Popup: slow the saving spinner under reduced motion",
       "type": "bug-fix",
       "summary": "Added a reduced-motion rule for the saving spinner so it runs more slowly for users requesting reduced motion.",
-      "technology": ["CSS", "Accessibility"],
+      "technology": [
+        "CSS",
+        "Accessibility"
+      ],
       "mergedAt": "2026-11-10",
       "url": "https://github.com/onlyreadai/onlyread/pull/21",
       "repositoryUrl": "https://github.com/onlyreadai/onlyread",
-      "featured": false
-    },
-    {
-      "repository": "mohanedmoh/treebind",
-      "number": 127,
-      "title": "docs: define storage matrix status values",
-      "type": "documentation",
-      "summary": "Defined storage support matrix status meanings and added version/date/report columns; no conformance results were asserted.",
-      "technology": ["Markdown"],
-      "mergedAt": "2026-11-15",
-      "url": "https://github.com/mohanedmoh/treebind/pull/127",
-      "repositoryUrl": "https://github.com/mohanedmoh/treebind",
       "featured": false
     },
     {
@@ -177,7 +223,10 @@
       "title": "ci(workflows): add Python 3.13 to CI matrix",
       "type": "testing",
       "summary": "Added Python 3.13 to the existing CI version matrix without changing application behavior.",
-      "technology": ["Python", "GitHub Actions"],
+      "technology": [
+        "Python",
+        "GitHub Actions"
+      ],
       "mergedAt": "2026-11-05",
       "url": "https://github.com/ANCORATE/EncryptHome/pull/23",
       "repositoryUrl": "https://github.com/ANCORATE/EncryptHome",
@@ -186,10 +235,13 @@
     {
       "repository": "cookiecutter/cookiecutter-django",
       "number": 7057,
-      "title": "Add -T flag to Docker postgres backup command for non-interactive use",
+      "title": "Add `-T` flag to Docker postgres backup command for non-interactive use",
       "type": "documentation",
       "summary": "Added Docker Compose exec -T to documented PostgreSQL backup commands so they can run without a TTY, such as in cron.",
-      "technology": ["Docker Compose", "Django"],
+      "technology": [
+        "Docker Compose",
+        "Django"
+      ],
       "mergedAt": "2026-11-05",
       "url": "https://github.com/cookiecutter/cookiecutter-django/pull/7057",
       "repositoryUrl": "https://github.com/cookiecutter/cookiecutter-django",
@@ -201,7 +253,11 @@
       "title": "docs: update PUT/POST convention in developer tutorials",
       "type": "documentation",
       "summary": "Corrected REST method guidance and examples in developer tutorials; documentation-only.",
-      "technology": ["Python", "REST", "Markdown"],
+      "technology": [
+        "Python",
+        "REST",
+        "Markdown"
+      ],
       "mergedAt": "2026-11-06",
       "url": "https://github.com/zulip/zulip/pull/40586",
       "repositoryUrl": "https://github.com/zulip/zulip",
@@ -215,19 +271,28 @@
       "title": "extmod/network_lwip: Initialise IPv4 addresses in ifconfig().",
       "type": "bug-fix",
       "summary": "Proposes parsing IPv4 values into typed temporaries before copying into lwIP addresses to avoid uninitialized address types in dual-stack builds.",
-      "technology": ["C", "lwIP", "MicroPython"],
+      "technology": [
+        "C",
+        "lwIP",
+        "MicroPython"
+      ],
       "url": "https://github.com/micropython/micropython/pull/19948",
-      "repositoryUrl": "https://github.com/micropython/micropython"
+      "repositoryUrl": "https://github.com/micropython/micropython",
+      "featured": false
     },
     {
       "repository": "PyCalendar/icalendar",
       "number": 2062,
-      "title": "docs: reorganize contributing examples and add Mastodon/star",
+      "title": "docs: reorganize contributing examples and add Mastodon/star (fixes #1865)",
       "type": "documentation",
       "summary": "Reorganized contribution guidance and added project discovery links.",
-      "technology": ["Python", "Sphinx"],
+      "technology": [
+        "Python",
+        "Sphinx"
+      ],
       "url": "https://github.com/PyCalendar/icalendar/pull/2062",
-      "repositoryUrl": "https://github.com/PyCalendar/icalendar"
+      "repositoryUrl": "https://github.com/PyCalendar/icalendar",
+      "featured": false
     },
     {
       "repository": "python/typing",
@@ -235,9 +300,13 @@
       "title": "docs: standardize generics spec error labels to 'static error'",
       "type": "documentation",
       "summary": "Proposes consistent 'static error' labels in the typing generics specification.",
-      "technology": ["Python", "Markdown"],
+      "technology": [
+        "Python",
+        "Markdown"
+      ],
       "url": "https://github.com/python/typing/pull/2385",
-      "repositoryUrl": "https://github.com/python/typing"
+      "repositoryUrl": "https://github.com/python/typing",
+      "featured": false
     },
     {
       "repository": "microsoft/ML-For-Beginners",
@@ -245,9 +314,13 @@
       "title": "[NLP] Fix TextBlob translate example in 3-Translation-Sentiment",
       "type": "bug-fix",
       "summary": "Proposes updating a translation lesson after TextBlob.translate was removed.",
-      "technology": ["Python", "Markdown"],
+      "technology": [
+        "Python",
+        "Markdown"
+      ],
       "url": "https://github.com/microsoft/ML-For-Beginners/pull/1062",
-      "repositoryUrl": "https://github.com/microsoft/ML-For-Beginners"
+      "repositoryUrl": "https://github.com/microsoft/ML-For-Beginners",
+      "featured": false
     }
   ],
   "closedUnmergedUpstream": [
@@ -257,7 +330,10 @@
       "title": "docs: mention Linux containers in advanced/remote dev setup",
       "type": "documentation",
       "url": "https://github.com/zulip/zulip/pull/40587",
-      "repositoryUrl": "https://github.com/zulip/zulip"
+      "repositoryUrl": "https://github.com/zulip/zulip",
+      "summary": "docs: mention Linux containers in advanced/remote dev setup",
+      "technology": [],
+      "featured": false
     },
     {
       "repository": "wagtail/wagtail",
@@ -265,7 +341,10 @@
       "title": "[ai] docs: clarify that i18n_patterns alone does not auto-detect language",
       "type": "documentation",
       "url": "https://github.com/wagtail/wagtail/pull/14795",
-      "repositoryUrl": "https://github.com/wagtail/wagtail"
+      "repositoryUrl": "https://github.com/wagtail/wagtail",
+      "summary": "[ai] docs: clarify that i18n_patterns alone does not auto-detect language",
+      "technology": [],
+      "featured": false
     },
     {
       "repository": "wagtail/wagtail",
@@ -273,7 +352,10 @@
       "title": "[ai] docs: note Vary: Cookie header impact on nginx frontend caching",
       "type": "documentation",
       "url": "https://github.com/wagtail/wagtail/pull/14794",
-      "repositoryUrl": "https://github.com/wagtail/wagtail"
+      "repositoryUrl": "https://github.com/wagtail/wagtail",
+      "summary": "[ai] docs: note Vary: Cookie header impact on nginx frontend caching",
+      "technology": [],
+      "featured": false
     },
     {
       "repository": "flaskbb/flaskbb",
@@ -281,7 +363,10 @@
       "title": "docs: clarify that forums/categories are flat (no sub-categories)",
       "type": "documentation",
       "url": "https://github.com/flaskbb/flaskbb/pull/756",
-      "repositoryUrl": "https://github.com/flaskbb/flaskbb"
+      "repositoryUrl": "https://github.com/flaskbb/flaskbb",
+      "summary": "docs: clarify that forums/categories are flat (no sub-categories)",
+      "technology": [],
+      "featured": false
     }
   ]
 }
