@@ -54,6 +54,16 @@ test("portfolio Resume links open the generated viewer and hide the mobile-only 
   assert.match(html, /class="nav-toggle"[^>]*aria-expanded="false"/);
 });
 
+test("external fonts do not block first paint and the hero image is prioritized", async () => {
+  const html = await read("index.html");
+  const viewer = await read("resume/index.html");
+  assert.match(html, /rel="preload" as="style" href="https:\/\/fonts\.googleapis\.com\/[^"]+" onload="this\.onload=null;this\.rel='stylesheet'"/);
+  assert.match(html, /<noscript><link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com/);
+  assert.match(viewer, /rel="preload" as="style" href="https:\/\/fonts\.googleapis\.com\/[^"]+" onload="this\.onload=null;this\.rel='stylesheet'"/);
+  assert.match(viewer, /<noscript><link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com/);
+  assert.match(html, /rel="preload" as="image" href="assets\/images\/hero\/chirag-headshot\.webp" fetchpriority="high"/);
+});
+
 test("resume inventory contains six valid PDFs and one backend default", async () => {
   execFileSync(process.execPath, ["scripts/build-portfolio.mjs"], { stdio: "ignore" });
   const inventory = JSON.parse(await read("data/resumes.json"));
