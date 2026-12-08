@@ -41,11 +41,44 @@ test("all static local HTML and CSS references resolve", async () => {
   }
 });
 
-test("resume links use one fixed public PDF and hide the mobile-only menu", async () => {
+test("portfolio Resume links open the generated viewer and hide the mobile-only menu", async () => {
   const html = await read("index.html");
-  assert.match(html, /href="assets\/Chirag-Resume\.pdf"/);
-  assert.doesNotMatch(html, /chirag resume new|data-resume|sessionStorage/i);
+  assert.match(html, /href="\/resume\/"/);
+  assert.doesNotMatch(html, /Chirag-Resume\.pdf|chirag resume new|data-resume|sessionStorage/i);
   assert.match(html, /class="nav-toggle"[^>]*aria-expanded="false"/);
+});
+
+test("resume inventory contains six valid PDFs and one backend default", async () => {
+  execFileSync(process.execPath, ["scripts/build-portfolio.mjs"], { stdio: "ignore" });
+  const inventory = JSON.parse(await read("data/resumes.json"));
+  assert.equal(inventory.length, 6);
+  assert.equal(inventory.filter((resume) => resume.isDefault).length, 1);
+  assert.equal(inventory.find((resume) => resume.isDefault).id, "backend");
+  assert.deepEqual(inventory.map((resume) => resume.id), [
+    "backend", "python-automation", "nodejs-fullstack",
+    "platform-cloud-go", "ai-data", "software-security",
+  ]);
+  for (const resume of inventory) {
+    assert.match(resume.versionDate, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(resume.path, /^assets\/resumes\/[A-Za-z0-9_-]+\.pdf$/);
+    const pdf = await readFile(new URL(`../${resume.path}`, import.meta.url));
+    assert.ok(pdf.subarray(0, 5).equals(Buffer.from("%PDF-")), `${resume.id} is not a PDF`);
+    assert.ok(pdf.subarray(-1024).includes(Buffer.from("%%EOF")), `${resume.id} is incomplete`);
+  }
+});
+
+test("generated resume viewer has a default direct preview and role links", async () => {
+  execFileSync(process.execPath, ["scripts/build-portfolio.mjs"], { stdio: "ignore" });
+  const viewer = await read("resume/index.html");
+  assert.match(viewer, /Professional Resumes/);
+  assert.match(viewer, /<iframe[^>]+assets\/resumes\/Chirag_Gupta_Backend_Engineer_Resume\.pdf/);
+  assert.match(viewer, /href="assets\/resumes\/Chirag_Gupta_Backend_Engineer_Resume\.pdf"[^>]+download/);
+  for (const role of ["backend", "python-automation", "nodejs-fullstack", "platform-cloud-go", "ai-data", "software-security"]) {
+    assert.match(viewer, new RegExp(`value="${role}"`));
+  }
+  assert.match(viewer, /role=backend/);
+  assert.match(viewer, /history\.pushState/);
+  assert.match(viewer, /popstate/);
 });
 
 test("portfolio build is repeatable and keeps the generated snapshot synchronized", async () => {
