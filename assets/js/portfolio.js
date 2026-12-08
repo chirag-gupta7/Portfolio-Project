@@ -94,14 +94,17 @@ const commands=new Map([
 ['research',['Independent DNN–XGBoost heart-disease research and MCP protocol study.','Research results are not clinical validation or peer-reviewed publication claims.']],
 ['skills',['Demonstrated: Python, TypeScript, Node.js, PostgreSQL, APIs, authentication, testing and Docker.','Coursework/familiarity: Go, Linux, Java, machine learning and cloud security.']],
 ['certs',['77 credential records across professional certificates, courses and training badges.','AWS Academy Cloud Foundations is a training badge, not an AWS certification exam.']],
-['resume',['Recruiter resume: assets/Chirag-Resume.pdf (November 2026).']],
+['resume',['Open the role-based resume viewer.']],
 ['contact',['Email: chirag15470956@gmail.com','GitHub: github.com/chirag-gupta7','LinkedIn: linkedin.com/in/chirag-ok-gupta']],
 ]);
 function mountInput(){
 const row=document.createElement('div');row.className='in-line';const prompt=document.createElement('span');prompt.className='ps';prompt.textContent='chirag@backend:~$';
 const input=document.createElement('input');input.type='text';input.maxLength=80;input.autocomplete='off';input.spellcheck=false;input.setAttribute('aria-label','Terminal command input');row.append(prompt,input);tb.append(row);
-input.addEventListener('keydown',event=>{if(event.key!=='Enter')return;const raw=input.value.trim();if(!raw)return;tLine('chirag@backend:~$ '+raw,'dimt');const name=raw.toLowerCase().replace(/\s+/g,' ');input.value='';
-if(name==='clear'){tb.replaceChildren();mountInput();return}const output=commands.get(name);if(!output)tLine('Unknown command. Type help to see the available commands.','err');else output.forEach(line=>tLine(line));row.remove();mountInput();tb.querySelector('input')?.focus()});
+ input.addEventListener('keydown',event=>{if(event.key!=='Enter')return;const raw=input.value.trim();if(!raw)return;tLine('chirag@backend:~$ '+raw,'dimt');const name=raw.toLowerCase().replace(/\s+/g,' ');input.value='';
+ if(name==='clear'){tb.replaceChildren();mountInput();return}
+ if(name==='resume'){const link=document.createElement('a');link.className='tlink';link.href='resume/';link.textContent='Open the role-based resume viewer ↗';tb.append(link)}
+ else{const output=commands.get(name);if(!output)tLine('Unknown command. Type help to see the available commands.','err');else output.forEach(line=>tLine(line))}
+ row.remove();mountInput();tb.querySelector('input')?.focus()});
 }
 mountInput();
 /* ============ projects: render cards, filters, modal, spotlight ============ */

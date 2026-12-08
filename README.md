@@ -24,7 +24,7 @@ node scripts/build-portfolio.mjs
 
 The updater uses `GITHUB_TOKEN`/`GH_TOKEN` when set, otherwise an available `gh auth token`, otherwise GitHub's anonymous API. It preserves the current snapshot if an API request or integrity check fails.
 
-Run checks with `node --test` and `node --check assets/js/portfolio.js`.
+Run checks with `node --test`, `node --check assets/js/portfolio.js`, and `node --check assets/js/resume-viewer.js`.
 
 ## Video demos
 
@@ -32,8 +32,28 @@ Project cards link to related videos from [Chirag_IDK on YouTube](https://www.yo
 
 ## Deploy
 
-Deploy the repository root as a static site with Vercel, GitHub Pages, or another static host. `index.html` is the entry point. `assets/Chirag-Resume.pdf` is the fixed resume link.
+Deploy the repository root as a static site with Vercel, GitHub Pages, or another static host. `index.html` is the entry point; `resume/` is a static Vercel-compatible route.
+
+## Resume library
+
+`data/resumes.json` is the source of truth for the six role IDs, titles, PDF paths, version dates, link counts, and sole default (`backend`). Run the generator after changing the inventory:
+
+```sh
+node scripts/build-portfolio.mjs
+```
+
+To replace the PDFs, prepare a ZIP containing exactly the filenames listed as `sourceFilename` in the inventory, then run:
+
+```sh
+python scripts/import-resumes.py --archive path/to/Chirag_Gupta_Final_Resume_Library.zip --replace
+node scripts/build-portfolio.mjs
+node scripts/import-resumes.py --verify-public
+```
+
+The importer requires Python and PyMuPDF (`python -m pip install PyMuPDF`). It writes only sanitized copies under `assets/resumes/`; the input archive stays unchanged. It irreversibly removes phone text while retaining selectable text and non-phone links. For an additional role, update the inventory and its six-role validation/tests together before importing the matching complete ZIP.
+
+Current viewer captures: `reports/screenshots/resume-viewer-desktop.png` and `reports/screenshots/resume-viewer-mobile.png`.
 
 ## Privacy
 
-Candidate source JSON, personal photo collections, certificate scans, and archives are intentionally excluded by `.gitignore`. The site contains selected public-facing content and optimized assets. Only the fixed recruiter resume is linked; its phone line is redacted.
+Candidate source JSON, personal photo collections, certificate scans, and source archives stay outside the public repository. The six public PDFs are separate redacted copies; the original uploaded archive is not modified or committed.

@@ -11,4 +11,4 @@ This report records the limits of the public portfolio snapshot; private applica
 - Heart-disease model metrics are from a held-out split in project research and are not clinical validation. The research papers are not represented as peer-reviewed publications.
 - No patent filing evidence was found in the reviewed top-level career records; no patent claim is made.
 - The open-source snapshot reflects GitHub PR search and PR-state checks on Dec 8, 2026. It distinguishes merged, open, and closed-unmerged external contributions; personal-repository PRs are excluded.
-- The single public resume has its phone contact line redacted; email remains the contact method.
+- Six role-specific resume PDFs are generated from the supplied Dec 8, 2026 archive. Phone text was irreversibly redacted from each public copy; selectable text and non-phone hyperlinks were checked against the originals.

@@ -1,11 +1,13 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
-const [experience, openSource] = await Promise.all([
+const [experience, openSource, resumes] = await Promise.all([
   readJson("../data/experience.json"),
   readJson("../data/open-source.json"),
+  readJson("../data/resumes.json"),
 ]);
 const htmlPath = new URL("../index.html", import.meta.url);
+const resumePagePath = new URL("../resume/index.html", import.meta.url);
 let html = await readFile(htmlPath, "utf8");
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -32,6 +34,23 @@ if (allPullRequests.some((item) => !Number.isInteger(item.number) || item.number
 }
 if (new Set(allPullRequests.map((item) => item.url)).size !== allPullRequests.length) {
   throw new Error("Duplicate pull request in contribution snapshot.");
+}
+const defaultResumes = resumes.filter((resume) => resume.isDefault);
+if (resumes.length !== 6 || defaultResumes.length !== 1
+  || new Set(resumes.map((resume) => resume.id)).size !== resumes.length
+  || resumes.some((resume) => !/^[a-z0-9-]+$/.test(resume.id)
+    || !resume.title
+    || !/^assets\/resumes\/[A-Za-z0-9_-]+\.pdf$/.test(resume.path)
+    || resume.sourceFilename !== resume.path.split("/").at(-1)
+    || !/^\d{4}-\d{2}-\d{2}$/.test(resume.versionDate)
+    || typeof resume.isDefault !== "boolean")) {
+  throw new Error("Resume inventory must have six unique, valid entries and exactly one default.");
+}
+for (const resume of resumes) {
+  const pdf = await readFile(new URL(`../${resume.path}`, import.meta.url));
+  if (!pdf.subarray(0, 5).equals(Buffer.from("%PDF-")) || !pdf.subarray(-1024).includes(Buffer.from("%%EOF"))) {
+    throw new Error(`Resume PDF is missing or invalid: ${resume.path}`);
+  }
 }
 
 const experienceHtml = experience.internships.map((item) => `
@@ -81,4 +100,63 @@ html = html.replace(/<strong id="mergedCount">[^<]*<\/strong>/, `<strong id="mer
 html = html.replace(/<b id="internshipMetric">[^<]*<\/b>/, `<b id="internshipMetric">${experience.internshipRelationships}</b>`);
 html = html.replace(/<b id="openSourceMetric">[^<]*<\/b>/, `<b id="openSourceMetric">${openSource.mergedUpstream.length}</b>`);
 await writeFile(htmlPath, html);
+const defaultResume = defaultResumes[0];
+const resumeOptions = resumes.map((resume) => `<option value="${escape(resume.id)}"${resume.isDefault ? " selected" : ""}>${escape(resume.title)}</option>`).join("\n");
+const resumeJson = JSON.stringify(resumes).replace(/</g, "\\u003c");
+const resumeHtml = `<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07070B">
+<meta name="description" content="Choose and view a role-specific resume for Chirag Gupta.">
+<title>${escape(defaultResume.title)} Resume — Chirag Gupta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Archivo:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+</head>
+<body>
+<a class="skip-link" href="#resume-main">Skip to resume</a>
+<div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div>
+<nav class="resume-site-nav" aria-label="Resume viewer">
+  <a class="logo" href="../#top" aria-label="Chirag Gupta portfolio home">CG<b>://</b></a>
+  <a class="resume-nav" href="../#top">← Back to Portfolio</a>
+</nav>
+<main class="resume-page" id="resume-main">
+  <header class="resume-heading">
+    <div class="eyebrow">CAREER DOCUMENTS //</div>
+    <h1>Professional Resumes</h1>
+    <p id="resumeTitle" class="resume-selected-title">${escape(defaultResume.title)} Resume</p>
+    <div class="resume-controls">
+      <label for="resumeRole">Select a role</label>
+      <select id="resumeRole" aria-describedby="resumeRecommendation">
+        ${resumeOptions}
+      </select>
+      <span id="resumeRecommendation" class="resume-recommended">Backend Engineer · Recommended default</span>
+    </div>
+    <div class="resume-actions">
+      <a class="btn p" id="resumeDownload" href="../${escape(defaultResume.path)}" download>Download PDF</a>
+      <a class="btn g" id="resumeOpen" href="../${escape(defaultResume.path)}" target="_blank" rel="noopener noreferrer">Open PDF in New Tab</a>
+    </div>
+  </header>
+  <section class="resume-preview" aria-label="Selected resume preview">
+    <div class="resume-mobile-preview" id="resumeMobilePreview">
+      <p>For a readable mobile view, open the selected PDF in your browser.</p>
+      <a id="resumeMobileOpen" href="../${escape(defaultResume.path)}" target="_blank" rel="noopener noreferrer">Open selected PDF ↗</a>
+      <a id="resumeMobileDownload" href="../${escape(defaultResume.path)}" download>Download selected PDF ↓</a>
+    </div>
+    <iframe id="resumeFrame" title="Preview: ${escape(defaultResume.title)} resume" src="../${escape(defaultResume.path)}">
+      <p>Your browser cannot display embedded PDFs. <a href="../${escape(defaultResume.path)}" target="_blank" rel="noopener noreferrer">Open the PDF</a> or <a href="../${escape(defaultResume.path)}" download>download it</a>.</p>
+    </iframe>
+  </section>
+  <noscript><p class="resume-noscript">JavaScript is disabled; the Backend Engineer resume is shown. <a href="../${escape(defaultResume.path)}" target="_blank" rel="noopener noreferrer">Open PDF</a> · <a href="../${escape(defaultResume.path)}" download>Download PDF</a>.</p></noscript>
+</main>
+<script type="application/json" id="resumeInventory">${resumeJson}</script>
+<script src="../assets/js/resume-viewer.js" defer></script>
+</body>
+</html>
+`;
+await mkdir(new URL("../resume/", import.meta.url), { recursive: true });
+await writeFile(resumePagePath, resumeHtml);
 console.log(`Built static portfolio: ${experience.internshipRelationships} internships, ${openSource.mergedUpstream.length} merged upstream PRs.`);
