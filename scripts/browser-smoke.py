@@ -22,7 +22,7 @@ roles = [
     ("ai-data", "Chirag_Gupta_AI_Data_Integration_Engineer_Resume.pdf", "AI & Data Integration Engineer"),
     ("software-security", "Chirag_Gupta_Software_Security_Engineer_Resume.pdf", "Software & Security Engineer"),
 ]
-widths = [320, 375, 430, 768, 1024, 1440, 1920]
+widths = [320, 360, 375, 430, 640, 768, 810, 1024, 1440, 1920]
 output = Path(r"C:\Users\Dell\AppData\Local\Temp\opencode")
 axe_script = Path(r"C:\Users\Dell\AppData\Local\Temp\opencode\axe.min.js")
 
@@ -105,6 +105,26 @@ with sync_playwright() as playwright:
         assert page.locator('a[href="resume/"]').count() == 3
         assert page.locator(".card[data-id]").count() == 13
         assert page.locator("#chips [data-f='all']").inner_text() == "ALL · 12 PROJECTS"
+        assert page.locator("#ossList .oss-row").count() == 17
+        assert page.locator("#ossList .oss-row:visible").count() == 6
+        page.locator('[data-oss-page="next"]').click()
+        assert page.locator("#ossList .oss-row:visible").count() == 6
+        page.locator("#ossSearch").fill("#289")
+        assert page.locator("#ossList .oss-row:visible").count() == 1
+        assert page.locator("#ossResults").inner_text() == "Showing 1–1 of 1 merged contributions"
+        page.locator("#ossSearch").fill("no matching contribution")
+        assert page.locator("#ossEmpty").is_visible()
+        page.locator("#ossSearch").fill("")
+        page.locator("#ossSort").select_option("repository")
+        assert page.locator("#ossList .oss-row:visible").count() == 6
+        assert page.locator("#ossList .oss-row:visible h3").first.inner_text().startswith("ANCORATE/")
+        page.locator("#ossReset").click()
+        assert page.locator("#ossSort").input_value() == "newest"
+        assert page.locator("#ossResults").inner_text() == "Showing 1–6 of 17 merged contributions"
+        assert page.locator("#ossList .oss-row:visible .oss-row-date").first.inner_text() == "2026-11-24"
+        page.locator('#ossFilters [data-oss-type="testing"]').click()
+        assert page.locator("#ossList .oss-row:visible").count() > 0
+        page.locator('#ossFilters [data-oss-type="all"]').click()
         page.locator("#chips [data-f='backend']").click()
         assert page.locator(".card[data-cat]:not(.hidden)").count() > 0
         page.locator("#chips [data-f='all']").click()
@@ -113,11 +133,27 @@ with sync_playwright() as playwright:
         page.locator(".nav-toggle").click()
         assert page.locator("nav").get_attribute("aria-expanded") is None
         assert page.locator("nav").evaluate("el => el.classList.contains('menu-open')")
+        page.locator(".nav-more summary").click()
+        assert page.locator('nav a.l[href="#contact"]').is_visible()
+        assert page.locator("nav a.l").evaluate_all("els => els.map(el => el.hash)") == [
+            "#top", "#work", "#about", "#exp", "#opensource", "#research", "#skills", "#certs", "#education", "#contact"
+        ]
         page.locator('nav a.l[href="#work"]').click()
         assert page.locator("nav").evaluate("el => !el.classList.contains('menu-open')")
         assert page.locator(".nav-toggle").get_attribute("aria-expanded") == "false"
+        page.wait_for_function("Math.abs(document.querySelector('#work').getBoundingClientRect().top - 84) < 20", timeout=3000)
 
         page.set_viewport_size({"width": 1440, "height": 900})
+        page.locator(".nav-more summary").click()
+        assert page.locator('#moreLinks a[href="#contact"]').is_visible()
+        page.keyboard.press("Escape")
+        assert not page.locator(".nav-more").evaluate("el => el.open")
+        page.locator("#opensource").scroll_into_view_if_needed()
+        nav_heights = page.evaluate("""() => [
+          document.querySelector('nav a[href="#top"]').getBoundingClientRect().height,
+          document.querySelector('nav a[href="#opensource"]').getBoundingClientRect().height
+        ]""")
+        assert nav_heights[1] <= nav_heights[0] + 1, f"active Open Source nav wrapped: {nav_heights}"
         project_trigger = page.locator(".card[data-id] .project-detail").first
         project_trigger.click()
         assert page.locator("#projDialog").evaluate("el => el.open")
@@ -134,7 +170,21 @@ with sync_playwright() as playwright:
         page.locator("#credentialSearch").fill("Google")
         assert page.locator("#credentialCount").inner_text().startswith("Showing")
         page.locator("#credentialSearch").fill("")
+        page.locator("#credentialGrid").hover()
+        scroll_before = page.evaluate("scrollY")
+        page.mouse.wheel(0, 220)
+        page.wait_for_timeout(100)
+        assert page.evaluate("scrollY") > scroll_before
 
+        page.locator(".term summary").click()
+        terminal = page.locator("#termbody input")
+        terminal.fill("experience")
+        terminal.press("Enter")
+        assert "5 internship relationships" in page.locator("#termbody").inner_text()
+        terminal = page.locator("#termbody input")
+        terminal.fill("opensource")
+        terminal.press("Enter")
+        assert "17 merged upstream pull requests across 15 repositories" in page.locator("#termbody").inner_text()
         terminal = page.locator("#termbody input")
         terminal.fill("<img src=x onerror=alert(1)>")
         terminal.press("Enter")
@@ -159,6 +209,14 @@ with sync_playwright() as playwright:
               }).slice(0, 8).map(el => ({tag: el.tagName, cls: el.className?.toString(), left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right}))};
             }""")
             assert overflow["scroll"] <= width, f"{name} portfolio overflow at {width}px: {overflow}"
+
+        for zoom, width in [(200, 640), (400, 320)]:
+            page.set_viewport_size({"width": width, "height": 900})
+            page.goto(base, wait_until="networkidle")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{name} {zoom}% zoom-equivalent overflow"
+            page.locator(".nav-toggle").click()
+            page.locator(".nav-more summary").click()
+            assert page.locator('nav a.l[href="#contact"]').is_visible(), f"{name} Contact unavailable at {zoom}% zoom-equivalent"
 
         if name == "chromium":
             page.set_viewport_size({"width": 1440, "height": 900})
@@ -185,6 +243,7 @@ with sync_playwright() as playwright:
         static_page.goto(base, wait_until="networkidle")
         assert static_page.get_by_role("heading", name="SHIPPED, NOT TUTORIALS.").is_visible()
         assert static_page.locator("#timeline .tl-item").count() == 5
+        assert static_page.locator("#ossList .oss-row:visible").count() == 17
         assert static_page.locator('a[href="resume/"]').count() == 3
         no_js.close()
         assert not page_errors, f"{name} browser errors: {page_errors}"

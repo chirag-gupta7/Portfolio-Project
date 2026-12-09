@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "refreshedAt": "2026-12-08",
+  "refreshedAt": "2026-12-09",
   "source": "GitHub PR search for is:pr author:chirag-gupta7; personal repositories excluded; each external PR state checked through the PR API.",
   "mergedUpstream": [
     {

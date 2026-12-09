@@ -69,20 +69,18 @@ const engagementsHtml = experience.additionalEngagements.map((item) => `
   <ul>${item.achievements.map((achievement) => `<li>${escape(achievement)}</li>`).join("")}</ul>
   <p class="experience-stack">${item.technologies.map((technology) => `<span>${escape(technology)}</span>`).join("")}</p>
 </article>`).join("\n");
-const featuredHtml = openSource.mergedUpstream.filter((item) => item.featured).map((item) => `
-<article class="oss-card" data-oss-type="${escape(item.type)}">
-  <p class="oss-type">${escape(item.type.replace("-", " "))} · ${escape(item.technology.join(" / "))}</p>
-  <h3>${escape(item.repository)} · #${item.number}</h3>
-  <p>${escape(item.summary)}</p>
-  <p class="oss-pr-title">${escape(item.title)}</p>
-  ${link(item.url, "Pull Request ↗")} · ${link(item.repositoryUrl, "Repository")}
+const featuredHtml = openSource.mergedUpstream.map((item) => `
+<article class="oss-row" data-oss-type="${escape(item.type)}" data-merged-at="${escape(item.mergedAt)}" data-search="${escape([item.repository, `#${item.number}`, item.title, item.summary, item.type, ...item.technology].join(" ").toLowerCase())}">
+  <span class="oss-row-type">${escape(item.type.replace("-", " "))}</span>
+  <div class="oss-row-main"><h3>${link(item.url, `${escape(item.repository)} · #${item.number}`)}</h3><p>${escape(item.title)}</p><details class="oss-row-details"><summary>Contribution details</summary><p>${escape(item.summary)}</p><p>Technologies: ${escape(item.technology.join(" · "))}</p></details></div>
+  <span class="oss-row-date">${escape(item.mergedAt)}</span>
+  ${link(item.repositoryUrl, "Repository ↗")}
 </article>`).join("\n");
 const inventoryHtml = (label, records, status) => `<h3>${escape(label)}</h3><ul>${records.map((item) => `
 <li><strong>${escape(item.repository)} #${item.number}</strong> — ${escape(status)} · ${escape(item.type)} — ${escape(item.title)}${item.mergedAt ? ` · merged ${escape(item.mergedAt)}` : ""}
 <br>${escape(item.summary || "")}<br>${link(item.url, "Pull Request")} · ${link(item.repositoryUrl, "Repository")}</li>`).join("")}
 </ul>`;
 const completeInventory = [
-  inventoryHtml("Merged upstream contributions", openSource.mergedUpstream, "merged"),
   inventoryHtml("Open upstream pull requests", openSource.openUpstream, "open"),
   inventoryHtml("Closed without merge", openSource.closedUnmergedUpstream, "closed, not merged"),
 ].join("\n");
@@ -97,8 +95,18 @@ html = replaceRegion(html, "<!-- ENGAGEMENT_HTML_START -->", "<!-- ENGAGEMENT_HT
 html = replaceRegion(html, "<!-- OSS_FEATURED_START -->", "<!-- OSS_FEATURED_END -->", featuredHtml);
 html = replaceRegion(html, "<!-- OSS_INVENTORY_START -->", "<!-- OSS_INVENTORY_END -->", completeInventory);
 html = html.replace(/<strong id="mergedCount">[^<]*<\/strong>/, `<strong id="mergedCount">${openSource.mergedUpstream.length} merged external contributions</strong>`);
+html = html.replace(/<div[^>]*id="ossCounts"[^>]*>[\s\S]*?<\/div>/, `<div class="oss-counts" id="ossCounts" aria-label="Contribution counts"><span>${openSource.mergedUpstream.length} merged</span><span>${openSource.openUpstream.length} open</span><span>${openSource.closedUnmergedUpstream.length} closed unmerged</span><span>${new Set(openSource.mergedUpstream.map((item) => item.repository)).size} repositories</span></div>`);
+html = html.replace(/(<button class="filter-btn active" type="button" data-oss-type="all"[^>]*>)[^<]*(<\/button>)/, `$1All · ${openSource.mergedUpstream.length}$2`);
+for (const type of ["bug-fix", "feature", "testing", "documentation", "refactoring"]) {
+  const button = new RegExp(`(<button class="filter-btn" type="button" data-oss-type="${type}"[^>]*>)[^<]*(</button>)`);
+  const count = openSource.mergedUpstream.filter((item) => item.type === type).length;
+  const label = { "bug-fix": "Bug fixes", feature: "Features", testing: "Testing", documentation: "Documentation", refactoring: "Refactoring" }[type];
+  html = html.replace(button, `$1${label} · ${count}$2`);
+}
+html = html.replace(/verified against GitHub pull-request records as of [^.<]+/, `verified against GitHub pull-request records as of ${escape(openSource.refreshedAt)}`);
 html = html.replace(/<b id="internshipMetric">[^<]*<\/b>/, `<b id="internshipMetric">${experience.internshipRelationships}</b>`);
 html = html.replace(/<b id="openSourceMetric">[^<]*<\/b>/, `<b id="openSourceMetric">${openSource.mergedUpstream.length}</b>`);
+html = html.replace(/id="termbody"[^>]*/, `id="termbody" data-internships="${experience.internshipRelationships}" data-merged="${openSource.mergedUpstream.length}" data-repositories="${new Set(openSource.mergedUpstream.map((item) => item.repository)).size}" data-organizations="${escape(experience.internships.map((item) => item.organization).join(", "))}"`);
 await writeFile(htmlPath, html);
 const defaultResume = defaultResumes[0];
 const resumeOptions = resumes.map((resume) => `<option value="${escape(resume.id)}"${resume.isDefault ? " selected" : ""}>${escape(resume.title)}</option>`).join("\n");

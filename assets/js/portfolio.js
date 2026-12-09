@@ -77,11 +77,12 @@ const SKILL_EV={"Python":["Cognifyz","SmartMeet-AI"],"TypeScript":["Type-Master"
 /* ============ mobile navigation, scroll position and terminal ============ */
 const nav=document.querySelector('nav');
 const menuButton=document.querySelector('.nav-toggle');
+const moreMenu=document.querySelector('.nav-more');
 const navLinks=[...document.querySelectorAll('nav a.l')];
-function closeMenu(){nav.classList.remove('menu-open');menuButton.setAttribute('aria-expanded','false')}
+function closeMenu(){nav.classList.remove('menu-open');menuButton.setAttribute('aria-expanded','false');moreMenu.open=false}
 menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';nav.classList.toggle('menu-open',open);menuButton.setAttribute('aria-expanded',String(open))});
 navLinks.forEach(link=>link.addEventListener('click',closeMenu));
-addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('menu-open')){closeMenu();menuButton.focus()}});
+addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(nav.classList.contains('menu-open')){closeMenu();menuButton.focus()}else if(moreMenu.open){moreMenu.open=false;moreMenu.querySelector('summary').focus()}});
 addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;let active='top';h.querySelectorAll('section[id],header[id]').forEach(section=>{if(section.offsetTop-160<=h.scrollTop)active=section.id});document.getElementById('progress').style.width=(max>0?h.scrollTop/max*100:0)+'%';navLinks.forEach(link=>link.classList.toggle('on',link.hash==='#'+active))},{passive:true});
 
 const tb=document.getElementById('termbody');
@@ -89,12 +90,12 @@ function tLine(text,cls=''){const row=document.createElement('div');row.classNam
 const commands=new Map([
 ['help',['Commands: help · whoami · experience · projects · opensource · research · skills · certs · resume · contact · clear']],
 ['whoami',['Chirag Gupta — Computer Science student focused on backend software engineering.','Vivekananda Global University · expected graduation Jun 2027.','Full-time internship availability from Jan 2027.']],
-['experience',['Five internship relationships: Labmentix, Axlerator, Cognifyz Technologies, Grozoom Ventures and PrimeTrade.','Elvara Group was a project assignment, not an internship.']],
+['experience',[`${tb.dataset.internships} internship relationships: ${tb.dataset.organizations}.`,'Elvara Group was a project assignment, not an internship.']],
 ['projects',PROJECTS.filter(project=>project.id!=='more').map(project=>project.name)],
-['opensource',['17 merged upstream pull requests; open and closed submissions are listed separately.','Use the Open Source section to filter by contribution type.']],
+['opensource',[`${tb.dataset.merged} merged upstream pull requests across ${tb.dataset.repositories} repositories; open and closed submissions are listed separately.`,'Use the Open Source section to filter by contribution type.']],
 ['research',['Independent DNN–XGBoost heart-disease research and MCP protocol study.','Research results are not clinical validation or peer-reviewed publication claims.']],
 ['skills',['Demonstrated: Python, TypeScript, Node.js, PostgreSQL, APIs, authentication, testing and Docker.','Coursework/familiarity: Go, Linux, Java, machine learning and cloud security.']],
-['certs',['77 credential records across professional certificates, courses and training badges.','AWS Academy Cloud Foundations is a training badge, not an AWS certification exam.']],
+['certs',()=>[`${allCertificates.length} credential records across professional certificates, courses and training badges.`,'AWS Academy Cloud Foundations is a training badge, not an AWS certification exam.']],
 ['resume',['Open the role-based resume viewer.']],
 ['contact',['Email: chirag15470956@gmail.com','GitHub: github.com/chirag-gupta7','LinkedIn: linkedin.com/in/chirag-ok-gupta']],
 ]);
@@ -104,7 +105,7 @@ const input=document.createElement('input');input.type='text';input.maxLength=80
  input.addEventListener('keydown',event=>{if(event.key!=='Enter')return;const raw=input.value.trim();if(!raw)return;tLine('chirag@backend:~$ '+raw,'dimt');const name=raw.toLowerCase().replace(/\s+/g,' ');input.value='';
  if(name==='clear'){tb.replaceChildren();mountInput();return}
  if(name==='resume'){const link=document.createElement('a');link.className='tlink';link.href='resume/';link.textContent='Open the role-based resume viewer ↗';tb.append(link)}
- else{const output=commands.get(name);if(!output)tLine('Unknown command. Type help to see the available commands.','err');else output.forEach(line=>tLine(line))}
+  else{const output=commands.get(name);if(!output)tLine('Unknown command. Type help to see the available commands.','err');else (typeof output==='function'?output():output).forEach(line=>tLine(line))}
  row.remove();mountInput();tb.querySelector('input')?.focus()});
 }
 mountInput();
@@ -131,9 +132,31 @@ $('projDialog').addEventListener('close',()=>lastProjTrigger?.focus());
  document.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('active',c===b);c.setAttribute('aria-pressed',String(c===b))});
  const f=b.dataset.f;document.querySelectorAll('.card[data-cat]').forEach(c=>{
  const m=f==='all'||c.dataset.cat.split(/\s+/).includes(f);c.classList.toggle('hidden',!m)});});
- $('ossFilters').addEventListener('click',e=>{const button=e.target.closest('[data-oss-type]');if(!button)return;const type=button.dataset.ossType;
- document.querySelectorAll('#ossFilters [data-oss-type]').forEach(filter=>{filter.classList.toggle('active',filter===button);filter.setAttribute('aria-pressed',String(filter===button))});
- document.querySelectorAll('#ossFeatured .oss-card').forEach(card=>card.hidden=type!=='all'&&card.dataset.ossType!==type)});
+    const ossCards=[...document.querySelectorAll('#ossList .oss-row')],ossPageSize=6;
+    let ossType='all',ossQuery='',ossPage=1;
+    function renderOss(){
+    const sort=$('ossSort').value;
+   const compare=(a,b)=>sort==='oldest'?a.dataset.mergedAt.localeCompare(b.dataset.mergedAt):sort==='repository'?a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent):b.dataset.mergedAt.localeCompare(a.dataset.mergedAt);
+   const sorted=[...ossCards].sort(compare),matches=sorted.filter(card=>(ossType==='all'||card.dataset.ossType===ossType)&&card.dataset.search.includes(ossQuery));
+   sorted.forEach(card=>$('ossList').append(card));
+   const pageCount=Math.max(1,Math.ceil(matches.length/ossPageSize));ossPage=Math.min(ossPage,pageCount);
+   const visible=new Set(matches.slice((ossPage-1)*ossPageSize,ossPage*ossPageSize));
+   ossCards.forEach(card=>card.hidden=!visible.has(card));
+   $('ossResults').textContent=`Showing ${matches.length?((ossPage-1)*ossPageSize+1):0}–${Math.min(ossPage*ossPageSize,matches.length)} of ${matches.length} merged contributions`;
+   $('ossPageStatus').textContent=`Page ${ossPage} of ${pageCount}`;
+   $('ossPagination').hidden=pageCount<=1;
+   $('ossPagination').querySelector('[data-oss-page="previous"]').disabled=ossPage===1;
+   $('ossPagination').querySelector('[data-oss-page="next"]').disabled=ossPage===pageCount;
+   $('ossEmpty').hidden=matches.length>0;
+   $('ossReset').hidden=ossType==='all'&&!ossQuery&&sort==='newest';
+   $('ossList').setAttribute('aria-label',`${matches.length} merged contributions; page ${ossPage} of ${pageCount}`)}
+   $('ossFilters').addEventListener('click',e=>{const button=e.target.closest('[data-oss-type]');if(!button)return;ossType=button.dataset.ossType;ossPage=1;
+   document.querySelectorAll('#ossFilters [data-oss-type]').forEach(filter=>{filter.classList.toggle('active',filter===button);filter.setAttribute('aria-pressed',String(filter===button))});renderOss()});
+   $('ossSearch').addEventListener('input',e=>{ossQuery=e.target.value.trim().toLowerCase();ossPage=1;renderOss()});
+   $('ossSort').addEventListener('change',()=>{ossPage=1;renderOss()});
+   $('ossReset').addEventListener('click',()=>{$('ossSearch').value='';$('ossSort').value='newest';ossType='all';ossPage=1;document.querySelectorAll('#ossFilters [data-oss-type]').forEach(filter=>{const active=filter.dataset.ossType==='all';filter.classList.toggle('active',active);filter.setAttribute('aria-pressed',String(active))});renderOss()});
+   $('ossPagination').addEventListener('click',e=>{const direction=e.target.closest('[data-oss-page]')?.dataset.ossPage;if(!direction)return;ossPage+=direction==='next'?1:-1;renderOss()});
+  renderOss();
 /* ============ why hire me ============ */
 $('whyHire').innerHTML=WHY_HIRE.map((w,i)=>`<div><i>${String(i+1).padStart(2,'0')} →</i>${w}</div>`).join('');
 /* ============ timeline ============ */
@@ -184,14 +207,7 @@ const d=$('credentialDialog');d.showModal();d.querySelector('.modal-close').focu
 $('credentialDialog').addEventListener('click',e=>{if(e.target===$('credentialDialog'))$('credentialDialog').close()});
 $('credentialDialog').addEventListener('close',()=>lastTrigger?.focus());
  document.querySelector('.proof-kicker').textContent=`${allCertificates.length} credential records · mixed types`;
-/* wheel over the strip scrolls it left/right — releases to page scroll at either end */
-const certStrip=$('credentialGrid');
-certStrip.addEventListener('wheel',e=>{
-if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
-const max=certStrip.scrollWidth-certStrip.clientWidth,going=e.deltaY>0;
-if((going&&certStrip.scrollLeft<max-1)||(!going&&certStrip.scrollLeft>0)){e.preventDefault();certStrip.scrollLeft+=e.deltaY}
-},{passive:false});
-renderFeatured();renderFilters();renderExplorer();
+ renderFeatured();renderFilters();renderExplorer();
 /* copy email with visible feedback */
 $('copyEmail').addEventListener('click',async()=>{const email='chirag15470956@gmail.com',state=$('copyState');
 try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(email)}else{const t=document.createElement('textarea');t.value=email;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
