@@ -22,7 +22,7 @@ roles = [
     ("ai-data", "Chirag_Gupta_AI_Data_Integration_Engineer_Resume.pdf", "AI & Data Integration Engineer"),
     ("software-security", "Chirag_Gupta_Software_Security_Engineer_Resume.pdf", "Software & Security Engineer"),
 ]
-widths = [320, 375, 430, 768, 1024, 1440, 1920]
+widths = [320, 360, 375, 430, 640, 768, 810, 1024, 1440, 1920]
 output = Path(r"C:\Users\Dell\AppData\Local\Temp\opencode")
 axe_script = Path(r"C:\Users\Dell\AppData\Local\Temp\opencode\axe.min.js")
 
@@ -135,9 +135,13 @@ with sync_playwright() as playwright:
         assert page.locator("nav").evaluate("el => el.classList.contains('menu-open')")
         page.locator(".nav-more summary").click()
         assert page.locator('nav a.l[href="#contact"]').is_visible()
+        assert page.locator("nav a.l").evaluate_all("els => els.map(el => el.hash)") == [
+            "#top", "#work", "#about", "#exp", "#opensource", "#research", "#skills", "#certs", "#education", "#contact"
+        ]
         page.locator('nav a.l[href="#work"]').click()
         assert page.locator("nav").evaluate("el => !el.classList.contains('menu-open')")
         assert page.locator(".nav-toggle").get_attribute("aria-expanded") == "false"
+        page.wait_for_function("Math.abs(document.querySelector('#work').getBoundingClientRect().top - 84) < 20", timeout=3000)
 
         page.set_viewport_size({"width": 1440, "height": 900})
         page.locator(".nav-more summary").click()
