@@ -69,8 +69,8 @@ const engagementsHtml = experience.additionalEngagements.map((item) => `
   <ul>${item.achievements.map((achievement) => `<li>${escape(achievement)}</li>`).join("")}</ul>
   <p class="experience-stack">${item.technologies.map((technology) => `<span>${escape(technology)}</span>`).join("")}</p>
 </article>`).join("\n");
-const featuredHtml = openSource.mergedUpstream.filter((item) => item.featured).map((item) => `
-<article class="oss-card" data-oss-type="${escape(item.type)}">
+const featuredHtml = openSource.mergedUpstream.map((item) => `
+<article class="oss-card" data-oss-type="${escape(item.type)}" data-search="${escape([item.repository, `#${item.number}`, item.title, item.summary, item.type, ...item.technology].join(" ").toLowerCase())}">
   <p class="oss-type">${escape(item.type.replace("-", " "))} · ${escape(item.technology.join(" / "))}</p>
   <h3>${escape(item.repository)} · #${item.number}</h3>
   <p>${escape(item.summary)}</p>
@@ -97,6 +97,7 @@ html = replaceRegion(html, "<!-- ENGAGEMENT_HTML_START -->", "<!-- ENGAGEMENT_HT
 html = replaceRegion(html, "<!-- OSS_FEATURED_START -->", "<!-- OSS_FEATURED_END -->", featuredHtml);
 html = replaceRegion(html, "<!-- OSS_INVENTORY_START -->", "<!-- OSS_INVENTORY_END -->", completeInventory);
 html = html.replace(/<strong id="mergedCount">[^<]*<\/strong>/, `<strong id="mergedCount">${openSource.mergedUpstream.length} merged external contributions</strong>`);
+html = html.replace(/verified against GitHub pull-request records as of [^.<]+/, `verified against GitHub pull-request records as of ${escape(openSource.refreshedAt)}`);
 html = html.replace(/<b id="internshipMetric">[^<]*<\/b>/, `<b id="internshipMetric">${experience.internshipRelationships}</b>`);
 html = html.replace(/<b id="openSourceMetric">[^<]*<\/b>/, `<b id="openSourceMetric">${openSource.mergedUpstream.length}</b>`);
 await writeFile(htmlPath, html);

@@ -131,9 +131,23 @@ $('projDialog').addEventListener('close',()=>lastProjTrigger?.focus());
  document.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('active',c===b);c.setAttribute('aria-pressed',String(c===b))});
  const f=b.dataset.f;document.querySelectorAll('.card[data-cat]').forEach(c=>{
  const m=f==='all'||c.dataset.cat.split(/\s+/).includes(f);c.classList.toggle('hidden',!m)});});
- $('ossFilters').addEventListener('click',e=>{const button=e.target.closest('[data-oss-type]');if(!button)return;const type=button.dataset.ossType;
- document.querySelectorAll('#ossFilters [data-oss-type]').forEach(filter=>{filter.classList.toggle('active',filter===button);filter.setAttribute('aria-pressed',String(filter===button))});
- document.querySelectorAll('#ossFeatured .oss-card').forEach(card=>card.hidden=type!=='all'&&card.dataset.ossType!==type)});
+  const ossCards=[...document.querySelectorAll('#ossFeatured .oss-card')],ossPageSize=6;
+  let ossType='all',ossQuery='',ossPage=1;
+  function renderOss(){const matches=ossCards.filter(card=>(ossType==='all'||card.dataset.ossType===ossType)&&card.dataset.search.includes(ossQuery));
+  const pageCount=Math.max(1,Math.ceil(matches.length/ossPageSize));ossPage=Math.min(ossPage,pageCount);
+  const visible=new Set(matches.slice((ossPage-1)*ossPageSize,ossPage*ossPageSize));
+  ossCards.forEach(card=>card.hidden=!visible.has(card));
+  $('ossResults').textContent=`Showing ${matches.length?((ossPage-1)*ossPageSize+1):0}–${Math.min(ossPage*ossPageSize,matches.length)} of ${matches.length} merged contributions`;
+  $('ossPageStatus').textContent=`Page ${ossPage} of ${pageCount}`;
+  $('ossPagination').hidden=pageCount<=1;
+  $('ossPagination').querySelector('[data-oss-page="previous"]').disabled=ossPage===1;
+  $('ossPagination').querySelector('[data-oss-page="next"]').disabled=ossPage===pageCount;
+  $('ossEmpty').hidden=matches.length>0}
+  $('ossFilters').addEventListener('click',e=>{const button=e.target.closest('[data-oss-type]');if(!button)return;ossType=button.dataset.ossType;ossPage=1;
+  document.querySelectorAll('#ossFilters [data-oss-type]').forEach(filter=>{filter.classList.toggle('active',filter===button);filter.setAttribute('aria-pressed',String(filter===button))});renderOss()});
+  $('ossSearch').addEventListener('input',e=>{ossQuery=e.target.value.trim().toLowerCase();ossPage=1;renderOss()});
+  $('ossPagination').addEventListener('click',e=>{const direction=e.target.closest('[data-oss-page]')?.dataset.ossPage;if(!direction)return;ossPage+=direction==='next'?1:-1;renderOss()});
+  renderOss();
 /* ============ why hire me ============ */
 $('whyHire').innerHTML=WHY_HIRE.map((w,i)=>`<div><i>${String(i+1).padStart(2,'0')} →</i>${w}</div>`).join('');
 /* ============ timeline ============ */

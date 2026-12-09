@@ -20,7 +20,10 @@ test("generated page includes all evidence-backed career and PR records", async 
   assert.match(generatedEngagements, /PROJECT ASSIGNMENT/);
   assert.equal((inventory.match(/<li><strong>/g) || []).length,
     contributions.mergedUpstream.length + contributions.openUpstream.length + contributions.closedUnmergedUpstream.length);
-  assert.equal((html.match(/class="oss-card"/g) || []).length, contributions.mergedUpstream.filter((item) => item.featured).length);
+  assert.equal((html.match(/class="oss-card"/g) || []).length, contributions.mergedUpstream.length);
+  assert.match(html, /id="ossSearch"/);
+  assert.match(html, /id="ossPagination"/);
+  assert.match(html, new RegExp(`verified against GitHub pull-request records as of ${contributions.refreshedAt}`));
   assert.match(html, /not clinically validated/);
   assert.doesNotMatch(html, /published research paper|catches 9\/10 at-risk cases/i);
 });

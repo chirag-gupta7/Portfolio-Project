@@ -105,6 +105,19 @@ with sync_playwright() as playwright:
         assert page.locator('a[href="resume/"]').count() == 3
         assert page.locator(".card[data-id]").count() == 13
         assert page.locator("#chips [data-f='all']").inner_text() == "ALL · 12 PROJECTS"
+        assert page.locator("#ossFeatured .oss-card").count() == 17
+        assert page.locator("#ossFeatured .oss-card:visible").count() == 6
+        page.locator('[data-oss-page="next"]').click()
+        assert page.locator("#ossFeatured .oss-card:visible").count() == 6
+        page.locator("#ossSearch").fill("#289")
+        assert page.locator("#ossFeatured .oss-card:visible").count() == 1
+        assert page.locator("#ossResults").inner_text() == "Showing 1–1 of 1 merged contributions"
+        page.locator("#ossSearch").fill("no matching contribution")
+        assert page.locator("#ossEmpty").is_visible()
+        page.locator("#ossSearch").fill("")
+        page.locator('#ossFilters [data-oss-type="testing"]').click()
+        assert page.locator("#ossFeatured .oss-card:visible").count() > 0
+        page.locator('#ossFilters [data-oss-type="all"]').click()
         page.locator("#chips [data-f='backend']").click()
         assert page.locator(".card[data-cat]:not(.hidden)").count() > 0
         page.locator("#chips [data-f='all']").click()
@@ -118,6 +131,12 @@ with sync_playwright() as playwright:
         assert page.locator(".nav-toggle").get_attribute("aria-expanded") == "false"
 
         page.set_viewport_size({"width": 1440, "height": 900})
+        page.locator("#opensource").scroll_into_view_if_needed()
+        nav_heights = page.evaluate("""() => [
+          document.querySelector('nav a[href="#top"]').getBoundingClientRect().height,
+          document.querySelector('nav a[href="#opensource"]').getBoundingClientRect().height
+        ]""")
+        assert nav_heights[1] <= nav_heights[0] + 1, f"active Open Source nav wrapped: {nav_heights}"
         project_trigger = page.locator(".card[data-id] .project-detail").first
         project_trigger.click()
         assert page.locator("#projDialog").evaluate("el => el.open")
@@ -185,6 +204,7 @@ with sync_playwright() as playwright:
         static_page.goto(base, wait_until="networkidle")
         assert static_page.get_by_role("heading", name="SHIPPED, NOT TUTORIALS.").is_visible()
         assert static_page.locator("#timeline .tl-item").count() == 5
+        assert static_page.locator("#ossFeatured .oss-card:visible").count() == 17
         assert static_page.locator('a[href="resume/"]').count() == 3
         no_js.close()
         assert not page_errors, f"{name} browser errors: {page_errors}"

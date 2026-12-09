@@ -206,7 +206,7 @@
 <section class="wrap" id="opensource">
 <div class="eyebrow">05 — open source</div>
 <h2 class="sec">UPSTREAM<br>ENGINEERING.</h2>
-<p class="lead"><strong id="mergedCount">17 merged external contributions</strong> verified against GitHub pull-request records as of Dec 8, 2026. These are independent community contributions, not employment affiliations.</p>
+<p class="lead"><strong id="mergedCount">17 merged external contributions</strong> verified against GitHub pull-request records as of 2026-12-09. These are independent community contributions, not employment affiliations.</p>
 <div class="filter-bar" id="ossFilters" role="group" aria-label="Filter contributions by type">
 <button class="filter-btn active" type="button" data-oss-type="all" aria-pressed="true">All</button>
 <button class="filter-btn" type="button" data-oss-type="bug-fix" aria-pressed="false">Bug fixes</button>
@@ -215,9 +215,12 @@
 <button class="filter-btn" type="button" data-oss-type="documentation" aria-pressed="false">Documentation</button>
 <button class="filter-btn" type="button" data-oss-type="refactoring" aria-pressed="false">Refactoring</button>
 </div>
+<label class="oss-search-label" for="ossSearch">Search merged contributions</label>
+<input class="oss-search" id="ossSearch" type="search" placeholder="Repository, pull request, technology…" autocomplete="off">
+<p class="oss-results" id="ossResults" aria-live="polite"></p>
 <div class="oss-grid" id="ossFeatured"><!-- OSS_FEATURED_START -->
 
-<article class="oss-card" data-oss-type="refactoring">
+<article class="oss-card" data-oss-type="refactoring" data-search="open-telemetry/opentelemetry-kotlin #1634 refactor(exporters-otlp): make otlp response classification ktor-free separated otlp/http response classification from ktor transport details and added focused processor tests; no public api or retry behavior change. refactoring kotlin ktor junit">
   <p class="oss-type">refactoring · Kotlin / Ktor / JUnit</p>
   <h3>open-telemetry/opentelemetry-kotlin · #1634</h3>
   <p>Separated OTLP/HTTP response classification from Ktor transport details and added focused processor tests; no public API or retry behavior change.</p>
@@ -225,7 +228,7 @@
   <a href="https://github.com/open-telemetry/opentelemetry-kotlin/pull/1634" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/open-telemetry/opentelemetry-kotlin" target="_blank" rel="noopener noreferrer">Repository</a>
 </article>
 
-<article class="oss-card" data-oss-type="testing">
+<article class="oss-card" data-oss-type="testing" data-search="kestra-io/kestra #22794 test(flows): add unit test for usetopologypanels added focused vue/vitest coverage for topology panel path handling, create/edit flows, missing paths, panel reuse and click-state cleanup. testing vue typescript vitest">
   <p class="oss-type">testing · Vue / TypeScript / Vitest</p>
   <h3>kestra-io/kestra · #22794</h3>
   <p>Added focused Vue/Vitest coverage for topology panel path handling, create/edit flows, missing paths, panel reuse and click-state cleanup.</p>
@@ -233,7 +236,23 @@
   <a href="https://github.com/kestra-io/kestra/pull/22794" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/kestra-io/kestra" target="_blank" rel="noopener noreferrer">Repository</a>
 </article>
 
-<article class="oss-card" data-oss-type="feature">
+<article class="oss-card" data-oss-type="documentation" data-search="opentodoapp/opentodo #1442 docs(sync): clarify device id requirements clarified per-installation device-id behavior, limits and reserved values across the sync guide and api docs; no protocol behavior changed. documentation markdown api documentation">
+  <p class="oss-type">documentation · Markdown / API documentation</p>
+  <h3>OpenTodoApp/OpenTodo · #1442</h3>
+  <p>Clarified per-installation device-ID behavior, limits and reserved values across the sync guide and API docs; no protocol behavior changed.</p>
+  <p class="oss-pr-title">docs(sync): clarify device ID requirements</p>
+  <a href="https://github.com/OpenTodoApp/OpenTodo/pull/1442" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/OpenTodoApp/OpenTodo" target="_blank" rel="noopener noreferrer">Repository</a>
+</article>
+
+<article class="oss-card" data-oss-type="documentation" data-search="opentodoapp/opentodo #1434 docs: add build-your-own-client guide documented practical rest, push-sync and offline-client paths with authentication, retries, rate limits, idempotency and compatibility notes. documentation markdown rest sync">
+  <p class="oss-type">documentation · Markdown / REST / Sync</p>
+  <h3>OpenTodoApp/OpenTodo · #1434</h3>
+  <p>Documented practical REST, push-sync and offline-client paths with authentication, retries, rate limits, idempotency and compatibility notes.</p>
+  <p class="oss-pr-title">docs: add build-your-own-client guide</p>
+  <a href="https://github.com/OpenTodoApp/OpenTodo/pull/1434" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/OpenTodoApp/OpenTodo" target="_blank" rel="noopener noreferrer">Repository</a>
+</article>
+
+<article class="oss-card" data-oss-type="feature" data-search="prakhar1605/opencollab-mcp #289 feat(repo-health): expose per-factor score breakdown added a seven-factor repository-health score breakdown and an explicit capped flag while preserving existing score semantics. feature python mcp">
   <p class="oss-type">feature · Python / MCP</p>
   <h3>prakhar1605/Opencollab-mcp · #289</h3>
   <p>Added a seven-factor repository-health score breakdown and an explicit capped flag while preserving existing score semantics.</p>
@@ -241,7 +260,23 @@
   <a href="https://github.com/prakhar1605/Opencollab-mcp/pull/289" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/prakhar1605/Opencollab-mcp" target="_blank" rel="noopener noreferrer">Repository</a>
 </article>
 
-<article class="oss-card" data-oss-type="feature">
+<article class="oss-card" data-oss-type="testing" data-search="necoz-oss/is-kit #449 test(logic): verify guardin forwarding behavior added regression tests for guardin input identity, exactly-once invocation, return-value forwarding and unchanged exception propagation; no runtime code changed. testing typescript jest">
+  <p class="oss-type">testing · TypeScript / Jest</p>
+  <h3>necoz-oss/is-kit · #449</h3>
+  <p>Added regression tests for guardIn input identity, exactly-once invocation, return-value forwarding and unchanged exception propagation; no runtime code changed.</p>
+  <p class="oss-pr-title">test(logic): verify guardIn forwarding behavior</p>
+  <a href="https://github.com/necoz-oss/is-kit/pull/449" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/necoz-oss/is-kit" target="_blank" rel="noopener noreferrer">Repository</a>
+</article>
+
+<article class="oss-card" data-oss-type="testing" data-search="necoz-oss/is-kit #445 test(equals): cover object reference identity added object and array assertions showing equals uses reference identity rather than structural equality; implementation unchanged. testing typescript jest">
+  <p class="oss-type">testing · TypeScript / Jest</p>
+  <h3>necoz-oss/is-kit · #445</h3>
+  <p>Added object and array assertions showing equals uses reference identity rather than structural equality; implementation unchanged.</p>
+  <p class="oss-pr-title">test(equals): cover object reference identity</p>
+  <a href="https://github.com/necoz-oss/is-kit/pull/445" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/necoz-oss/is-kit" target="_blank" rel="noopener noreferrer">Repository</a>
+</article>
+
+<article class="oss-card" data-oss-type="feature" data-search="libresign/libresign #9483 feat(account): display existing email and phone details updated the vue account page to show existing nextcloud contact data with loading, missing-value and safe error states, plus component tests; no new endpoint or duplicate identity store. feature vue typescript jest">
   <p class="oss-type">feature · Vue / TypeScript / Jest</p>
   <h3>LibreSign/libresign · #9483</h3>
   <p>Updated the Vue account page to show existing Nextcloud contact data with loading, missing-value and safe error states, plus component tests; no new endpoint or duplicate identity store.</p>
@@ -249,7 +284,7 @@
   <a href="https://github.com/LibreSign/libresign/pull/9483" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/LibreSign/libresign" target="_blank" rel="noopener noreferrer">Repository</a>
 </article>
 
-<article class="oss-card" data-oss-type="bug-fix">
+<article class="oss-card" data-oss-type="bug-fix" data-search="scalacenter/scalafix #2560 fix lint.ignore diagnostic suppression applied the existing lint.ignore matcher at the diagnostic pipeline&#39;s shared choke point and added regression tests for matching, precedence and non-matching diagnostics. bug-fix scala scalafix">
   <p class="oss-type">bug fix · Scala / Scalafix</p>
   <h3>scalacenter/scalafix · #2560</h3>
   <p>Applied the existing lint.ignore matcher at the diagnostic pipeline&#39;s shared choke point and added regression tests for matching, precedence and non-matching diagnostics.</p>
@@ -257,7 +292,7 @@
   <a href="https://github.com/scalacenter/scalafix/pull/2560" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/scalacenter/scalafix" target="_blank" rel="noopener noreferrer">Repository</a>
 </article>
 
-<article class="oss-card" data-oss-type="feature">
+<article class="oss-card" data-oss-type="feature" data-search="wheelgap/wheelgap #276 fix(scan): include bundled versions and pyodide release reported bundled pyodide package versions and inferred the pyodide release from lock urls or filenames when metadata is absent; added regression tests and documentation. feature python pyodide pytest">
   <p class="oss-type">feature · Python / Pyodide / pytest</p>
   <h3>wheelgap/wheelgap · #276</h3>
   <p>Reported bundled Pyodide package versions and inferred the Pyodide release from lock URLs or filenames when metadata is absent; added regression tests and documentation.</p>
@@ -265,14 +300,68 @@
   <a href="https://github.com/wheelgap/wheelgap/pull/276" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/wheelgap/wheelgap" target="_blank" rel="noopener noreferrer">Repository</a>
 </article>
 
-<article class="oss-card" data-oss-type="bug-fix">
+<article class="oss-card" data-oss-type="testing" data-search="pulseaiclub/phi #515 test(tui): cover skillscommands behavior added go tests for missing skill roots, picker data, skill attachment and nil add handling; no production code changed. testing go testing">
+  <p class="oss-type">testing · Go / testing</p>
+  <h3>pulseaiclub/phi · #515</h3>
+  <p>Added Go tests for missing skill roots, picker data, skill attachment and nil Add handling; no production code changed.</p>
+  <p class="oss-pr-title">test(tui): cover SkillsCommands behavior</p>
+  <a href="https://github.com/pulseaiclub/phi/pull/515" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/pulseaiclub/phi" target="_blank" rel="noopener noreferrer">Repository</a>
+</article>
+
+<article class="oss-card" data-oss-type="bug-fix" data-search="revolutionary-games/thrive #7493 fix credits intro visibility in tall aspect ratios based intro visibility on the clipped credits area&#39;s actual height instead of a fixed 720p offset, preventing premature hiding in tall windows. bug-fix c# godot">
   <p class="oss-type">bug fix · C# / Godot</p>
   <h3>Revolutionary-Games/Thrive · #7493</h3>
   <p>Based intro visibility on the clipped credits area&#39;s actual height instead of a fixed 720p offset, preventing premature hiding in tall windows.</p>
   <p class="oss-pr-title">Fix credits intro visibility in tall aspect ratios</p>
   <a href="https://github.com/Revolutionary-Games/Thrive/pull/7493" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/Revolutionary-Games/Thrive" target="_blank" rel="noopener noreferrer">Repository</a>
 </article>
+
+<article class="oss-card" data-oss-type="documentation" data-search="mohanedmoh/treebind #127 docs: define storage matrix status values defined storage support matrix status meanings and added version/date/report columns; no conformance results were asserted. documentation markdown">
+  <p class="oss-type">documentation · Markdown</p>
+  <h3>mohanedmoh/treebind · #127</h3>
+  <p>Defined storage support matrix status meanings and added version/date/report columns; no conformance results were asserted.</p>
+  <p class="oss-pr-title">docs: define storage matrix status values</p>
+  <a href="https://github.com/mohanedmoh/treebind/pull/127" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/mohanedmoh/treebind" target="_blank" rel="noopener noreferrer">Repository</a>
+</article>
+
+<article class="oss-card" data-oss-type="bug-fix" data-search="onlyreadai/onlyread #21 popup: slow the saving spinner under reduced motion added a reduced-motion rule for the saving spinner so it runs more slowly for users requesting reduced motion. bug-fix css accessibility">
+  <p class="oss-type">bug fix · CSS / Accessibility</p>
+  <h3>onlyreadai/onlyread · #21</h3>
+  <p>Added a reduced-motion rule for the saving spinner so it runs more slowly for users requesting reduced motion.</p>
+  <p class="oss-pr-title">Popup: slow the saving spinner under reduced motion</p>
+  <a href="https://github.com/onlyreadai/onlyread/pull/21" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/onlyreadai/onlyread" target="_blank" rel="noopener noreferrer">Repository</a>
+</article>
+
+<article class="oss-card" data-oss-type="testing" data-search="ancorate/encrypthome #23 ci(workflows): add python 3.13 to ci matrix added python 3.13 to the existing ci version matrix without changing application behavior. testing python github actions">
+  <p class="oss-type">testing · Python / GitHub Actions</p>
+  <h3>ANCORATE/EncryptHome · #23</h3>
+  <p>Added Python 3.13 to the existing CI version matrix without changing application behavior.</p>
+  <p class="oss-pr-title">ci(workflows): add Python 3.13 to CI matrix</p>
+  <a href="https://github.com/ANCORATE/EncryptHome/pull/23" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/ANCORATE/EncryptHome" target="_blank" rel="noopener noreferrer">Repository</a>
+</article>
+
+<article class="oss-card" data-oss-type="documentation" data-search="cookiecutter/cookiecutter-django #7057 add `-t` flag to docker postgres backup command for non-interactive use added docker compose exec -t to documented postgresql backup commands so they can run without a tty, such as in cron. documentation docker compose django">
+  <p class="oss-type">documentation · Docker Compose / Django</p>
+  <h3>cookiecutter/cookiecutter-django · #7057</h3>
+  <p>Added Docker Compose exec -T to documented PostgreSQL backup commands so they can run without a TTY, such as in cron.</p>
+  <p class="oss-pr-title">Add `-T` flag to Docker postgres backup command for non-interactive use</p>
+  <a href="https://github.com/cookiecutter/cookiecutter-django/pull/7057" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/cookiecutter/cookiecutter-django" target="_blank" rel="noopener noreferrer">Repository</a>
+</article>
+
+<article class="oss-card" data-oss-type="documentation" data-search="zulip/zulip #40586 docs: update put/post convention in developer tutorials corrected rest method guidance and examples in developer tutorials; documentation-only. documentation python rest markdown">
+  <p class="oss-type">documentation · Python / REST / Markdown</p>
+  <h3>zulip/zulip · #40586</h3>
+  <p>Corrected REST method guidance and examples in developer tutorials; documentation-only.</p>
+  <p class="oss-pr-title">docs: update PUT/POST convention in developer tutorials</p>
+  <a href="https://github.com/zulip/zulip/pull/40586" target="_blank" rel="noopener noreferrer">Pull Request ↗</a> · <a href="https://github.com/zulip/zulip" target="_blank" rel="noopener noreferrer">Repository</a>
+</article>
 <!-- OSS_FEATURED_END --></div>
+<div class="oss-pagination" id="ossPagination" role="navigation" aria-label="Contribution pages">
+<button class="filter-btn" type="button" data-oss-page="previous" aria-label="Previous page">← Previous</button>
+<span id="ossPageStatus" aria-live="polite"></span>
+<button class="filter-btn" type="button" data-oss-page="next" aria-label="Next page">Next →</button>
+</div>
+<p class="oss-empty" id="ossEmpty" hidden>No merged contributions match. Try another repository, pull request or technology.</p>
 <details class="oss-inventory"><summary>Complete external contribution inventory</summary><div id="ossInventory"><!-- OSS_INVENTORY_START -->
 <h3>Merged upstream contributions</h3><ul>
 <li><strong>open-telemetry/opentelemetry-kotlin #1634</strong> — merged · refactoring — refactor(exporters-otlp): make OTLP response classification Ktor-free · merged 2026-11-20
