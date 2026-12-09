@@ -117,9 +117,11 @@ with sync_playwright() as playwright:
         page.locator("#ossSearch").fill("")
         page.locator("#ossSort").select_option("repository")
         assert page.locator("#ossList .oss-row:visible").count() == 6
+        assert page.locator("#ossList .oss-row:visible h3").first.inner_text().startswith("ANCORATE/")
         page.locator("#ossReset").click()
         assert page.locator("#ossSort").input_value() == "newest"
         assert page.locator("#ossResults").inner_text() == "Showing 1–6 of 17 merged contributions"
+        assert page.locator("#ossList .oss-row:visible .oss-row-date").first.inner_text() == "2026-11-24"
         page.locator('#ossFilters [data-oss-type="testing"]').click()
         assert page.locator("#ossList .oss-row:visible").count() > 0
         page.locator('#ossFilters [data-oss-type="all"]').click()

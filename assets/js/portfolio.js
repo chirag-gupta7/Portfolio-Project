@@ -132,11 +132,13 @@ $('projDialog').addEventListener('close',()=>lastProjTrigger?.focus());
  document.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('active',c===b);c.setAttribute('aria-pressed',String(c===b))});
  const f=b.dataset.f;document.querySelectorAll('.card[data-cat]').forEach(c=>{
  const m=f==='all'||c.dataset.cat.split(/\s+/).includes(f);c.classList.toggle('hidden',!m)});});
-   const ossCards=[...document.querySelectorAll('#ossList .oss-row')],ossPageSize=6;
-   let ossType='all',ossQuery='',ossPage=1;
-   function renderOss(){const matches=ossCards.filter(card=>(ossType==='all'||card.dataset.ossType===ossType)&&card.dataset.search.includes(ossQuery));
-   const sort=$('ossSort').value;
-   matches.sort((a,b)=>sort==='oldest'?a.dataset.mergedAt.localeCompare(b.dataset.mergedAt):sort==='repository'?a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent):b.dataset.mergedAt.localeCompare(a.dataset.mergedAt));
+    const ossCards=[...document.querySelectorAll('#ossList .oss-row')],ossPageSize=6;
+    let ossType='all',ossQuery='',ossPage=1;
+    function renderOss(){
+    const sort=$('ossSort').value;
+   const compare=(a,b)=>sort==='oldest'?a.dataset.mergedAt.localeCompare(b.dataset.mergedAt):sort==='repository'?a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent):b.dataset.mergedAt.localeCompare(a.dataset.mergedAt);
+   const sorted=[...ossCards].sort(compare),matches=sorted.filter(card=>(ossType==='all'||card.dataset.ossType===ossType)&&card.dataset.search.includes(ossQuery));
+   sorted.forEach(card=>$('ossList').append(card));
    const pageCount=Math.max(1,Math.ceil(matches.length/ossPageSize));ossPage=Math.min(ossPage,pageCount);
    const visible=new Set(matches.slice((ossPage-1)*ossPageSize,ossPage*ossPageSize));
    ossCards.forEach(card=>card.hidden=!visible.has(card));

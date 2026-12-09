@@ -72,7 +72,7 @@ const engagementsHtml = experience.additionalEngagements.map((item) => `
 const featuredHtml = openSource.mergedUpstream.map((item) => `
 <article class="oss-row" data-oss-type="${escape(item.type)}" data-merged-at="${escape(item.mergedAt)}" data-search="${escape([item.repository, `#${item.number}`, item.title, item.summary, item.type, ...item.technology].join(" ").toLowerCase())}">
   <span class="oss-row-type">${escape(item.type.replace("-", " "))}</span>
-  <div class="oss-row-main"><h3>${link(item.url, `${escape(item.repository)} · #${item.number}`)}</h3><p>${escape(item.title)}</p></div>
+  <div class="oss-row-main"><h3>${link(item.url, `${escape(item.repository)} · #${item.number}`)}</h3><p>${escape(item.title)}</p><details class="oss-row-details"><summary>Contribution details</summary><p>${escape(item.summary)}</p><p>Technologies: ${escape(item.technology.join(" · "))}</p></details></div>
   <span class="oss-row-date">${escape(item.mergedAt)}</span>
   ${link(item.repositoryUrl, "Repository ↗")}
 </article>`).join("\n");

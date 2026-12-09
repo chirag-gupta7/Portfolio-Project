@@ -22,6 +22,7 @@ test("generated page includes all evidence-backed career and PR records", async 
     contributions.openUpstream.length + contributions.closedUnmergedUpstream.length);
   assert.doesNotMatch(inventory, /Merged upstream contributions/);
   assert.equal((html.match(/class="oss-row"/g) || []).length, contributions.mergedUpstream.length);
+  assert.equal((html.match(/class="oss-row-details"/g) || []).length, contributions.mergedUpstream.length);
   for (const type of ["bug-fix", "feature", "testing", "documentation", "refactoring"]) {
     assert.equal((html.match(new RegExp(`class="oss-row" data-oss-type="${type}"`, "g")) || []).length,
       contributions.mergedUpstream.filter((item) => item.type === type).length);
