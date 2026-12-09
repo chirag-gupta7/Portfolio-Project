@@ -105,18 +105,23 @@ with sync_playwright() as playwright:
         assert page.locator('a[href="resume/"]').count() == 3
         assert page.locator(".card[data-id]").count() == 13
         assert page.locator("#chips [data-f='all']").inner_text() == "ALL · 12 PROJECTS"
-        assert page.locator("#ossFeatured .oss-card").count() == 17
-        assert page.locator("#ossFeatured .oss-card:visible").count() == 6
+        assert page.locator("#ossList .oss-row").count() == 17
+        assert page.locator("#ossList .oss-row:visible").count() == 6
         page.locator('[data-oss-page="next"]').click()
-        assert page.locator("#ossFeatured .oss-card:visible").count() == 6
+        assert page.locator("#ossList .oss-row:visible").count() == 6
         page.locator("#ossSearch").fill("#289")
-        assert page.locator("#ossFeatured .oss-card:visible").count() == 1
+        assert page.locator("#ossList .oss-row:visible").count() == 1
         assert page.locator("#ossResults").inner_text() == "Showing 1–1 of 1 merged contributions"
         page.locator("#ossSearch").fill("no matching contribution")
         assert page.locator("#ossEmpty").is_visible()
         page.locator("#ossSearch").fill("")
+        page.locator("#ossSort").select_option("repository")
+        assert page.locator("#ossList .oss-row:visible").count() == 6
+        page.locator("#ossReset").click()
+        assert page.locator("#ossSort").input_value() == "newest"
+        assert page.locator("#ossResults").inner_text() == "Showing 1–6 of 17 merged contributions"
         page.locator('#ossFilters [data-oss-type="testing"]').click()
-        assert page.locator("#ossFeatured .oss-card:visible").count() > 0
+        assert page.locator("#ossList .oss-row:visible").count() > 0
         page.locator('#ossFilters [data-oss-type="all"]').click()
         page.locator("#chips [data-f='backend']").click()
         assert page.locator(".card[data-cat]:not(.hidden)").count() > 0
@@ -126,11 +131,17 @@ with sync_playwright() as playwright:
         page.locator(".nav-toggle").click()
         assert page.locator("nav").get_attribute("aria-expanded") is None
         assert page.locator("nav").evaluate("el => el.classList.contains('menu-open')")
+        page.locator(".nav-more summary").click()
+        assert page.locator('nav a.l[href="#contact"]').is_visible()
         page.locator('nav a.l[href="#work"]').click()
         assert page.locator("nav").evaluate("el => !el.classList.contains('menu-open')")
         assert page.locator(".nav-toggle").get_attribute("aria-expanded") == "false"
 
         page.set_viewport_size({"width": 1440, "height": 900})
+        page.locator(".nav-more summary").click()
+        assert page.locator('#moreLinks a[href="#contact"]').is_visible()
+        page.keyboard.press("Escape")
+        assert not page.locator(".nav-more").evaluate("el => el.open")
         page.locator("#opensource").scroll_into_view_if_needed()
         nav_heights = page.evaluate("""() => [
           document.querySelector('nav a[href="#top"]').getBoundingClientRect().height,
@@ -153,7 +164,21 @@ with sync_playwright() as playwright:
         page.locator("#credentialSearch").fill("Google")
         assert page.locator("#credentialCount").inner_text().startswith("Showing")
         page.locator("#credentialSearch").fill("")
+        page.locator("#credentialGrid").hover()
+        scroll_before = page.evaluate("scrollY")
+        page.mouse.wheel(0, 220)
+        page.wait_for_timeout(100)
+        assert page.evaluate("scrollY") > scroll_before
 
+        page.locator(".term summary").click()
+        terminal = page.locator("#termbody input")
+        terminal.fill("experience")
+        terminal.press("Enter")
+        assert "5 internship relationships" in page.locator("#termbody").inner_text()
+        terminal = page.locator("#termbody input")
+        terminal.fill("opensource")
+        terminal.press("Enter")
+        assert "17 merged upstream pull requests across 15 repositories" in page.locator("#termbody").inner_text()
         terminal = page.locator("#termbody input")
         terminal.fill("<img src=x onerror=alert(1)>")
         terminal.press("Enter")
@@ -204,7 +229,7 @@ with sync_playwright() as playwright:
         static_page.goto(base, wait_until="networkidle")
         assert static_page.get_by_role("heading", name="SHIPPED, NOT TUTORIALS.").is_visible()
         assert static_page.locator("#timeline .tl-item").count() == 5
-        assert static_page.locator("#ossFeatured .oss-card:visible").count() == 17
+        assert static_page.locator("#ossList .oss-row:visible").count() == 17
         assert static_page.locator('a[href="resume/"]').count() == 3
         no_js.close()
         assert not page_errors, f"{name} browser errors: {page_errors}"

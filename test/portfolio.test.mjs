@@ -19,10 +19,21 @@ test("generated page includes all evidence-backed career and PR records", async 
   assert.match(generatedEngagements, /Elvara Group/);
   assert.match(generatedEngagements, /PROJECT ASSIGNMENT/);
   assert.equal((inventory.match(/<li><strong>/g) || []).length,
-    contributions.mergedUpstream.length + contributions.openUpstream.length + contributions.closedUnmergedUpstream.length);
-  assert.equal((html.match(/class="oss-card"/g) || []).length, contributions.mergedUpstream.length);
+    contributions.openUpstream.length + contributions.closedUnmergedUpstream.length);
+  assert.doesNotMatch(inventory, /Merged upstream contributions/);
+  assert.equal((html.match(/class="oss-row"/g) || []).length, contributions.mergedUpstream.length);
+  for (const type of ["bug-fix", "feature", "testing", "documentation", "refactoring"]) {
+    assert.equal((html.match(new RegExp(`class="oss-row" data-oss-type="${type}"`, "g")) || []).length,
+      contributions.mergedUpstream.filter((item) => item.type === type).length);
+  }
   assert.match(html, /id="ossSearch"/);
   assert.match(html, /id="ossPagination"/);
+  assert.match(html, /id="ossSort"/);
+  assert.match(html, /id="ossReset"/);
+  assert.match(html, /View contribution history on GitHub/);
+  assert.match(html, /id="ossCounts"/);
+  assert.match(html, /id="ossList"/);
+  assert.doesNotMatch(html, /id="ossFeatured"/);
   assert.match(html, new RegExp(`verified against GitHub pull-request records as of ${contributions.refreshedAt}`));
   assert.match(html, /not clinically validated/);
   assert.doesNotMatch(html, /published research paper|catches 9\/10 at-risk cases/i);
@@ -55,6 +66,9 @@ test("portfolio Resume links open the generated viewer and hide the mobile-only 
   assert.match(await read("assets/js/portfolio.js"), /name==='resume'\)\{[^}]*link\.href='resume\/'/);
   assert.doesNotMatch(html, /Chirag-Resume\.pdf|chirag resume new|data-resume|sessionStorage/i);
   assert.match(html, /class="nav-toggle"[^>]*aria-expanded="false"/);
+  assert.match(html, /<details class="nav-more">/);
+  assert.match(html, /<details class="term">/);
+  assert.doesNotMatch(await read("assets/js/portfolio.js"), /wheel over the strip|addEventListener\('wheel'/);
 });
 
 test("external fonts do not block first paint and the hero image is prioritized", async () => {
