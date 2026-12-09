@@ -210,6 +210,14 @@ with sync_playwright() as playwright:
             }""")
             assert overflow["scroll"] <= width, f"{name} portfolio overflow at {width}px: {overflow}"
 
+        for zoom, width in [(200, 640), (400, 320)]:
+            page.set_viewport_size({"width": width, "height": 900})
+            page.goto(base, wait_until="networkidle")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{name} {zoom}% zoom-equivalent overflow"
+            page.locator(".nav-toggle").click()
+            page.locator(".nav-more summary").click()
+            assert page.locator('nav a.l[href="#contact"]').is_visible(), f"{name} Contact unavailable at {zoom}% zoom-equivalent"
+
         if name == "chromium":
             page.set_viewport_size({"width": 1440, "height": 900})
             page.goto(base, wait_until="networkidle")
